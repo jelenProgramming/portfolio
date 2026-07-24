@@ -12,12 +12,17 @@
 #
 # If the Render Root Directory field ever starts saving, point jobtracker-api at
 # projects/job-tracker/jobtracker-api and delete this file.
+#
+# Keep the extension list in step with
+# projects/job-tracker/jobtracker-api/Dockerfile. They drifted once already:
+# pdo_pgsql was added there and not here, and since this is the file that
+# actually builds, the deploy failed with "could not find driver".
 
 FROM php:8.3-cli
 
 ADD https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
 RUN chmod +x /usr/local/bin/install-php-extensions \
-    && install-php-extensions pdo_sqlite mbstring bcmath exif zip
+    && install-php-extensions pdo_sqlite pdo_pgsql mbstring bcmath exif zip
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
@@ -26,6 +31,7 @@ COPY projects/job-tracker/jobtracker-api/ /app/
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction \
     && cp -n .env.example .env \
+    && sed -i 's/^APP_ENV=.*/APP_ENV=production/; s/^APP_DEBUG=.*/APP_DEBUG=false/' .env \
     && touch database/database.sqlite \
     && mkdir -p storage/framework/views storage/framework/cache/data storage/framework/sessions bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache \
