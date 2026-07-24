@@ -25,5 +25,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/applications/{application}', [ApplicationController::class, 'update']);
     Route::patch('/applications/{application}/status', [ApplicationController::class, 'updateStatus']);
     Route::post('/applications/{application}/events', [ApplicationController::class, 'addEvent']);
+    Route::patch('/applications/{application}/events/{event}', [ApplicationController::class, 'updateEvent']);
+    Route::delete('/applications/{application}/events/{event}', [ApplicationController::class, 'deleteEvent']);
     Route::delete('/applications/{application}', [ApplicationController::class, 'destroy']);
 });

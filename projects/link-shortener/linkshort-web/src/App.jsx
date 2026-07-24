@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { listLinks, createLink, linkStats, deleteLink } from './api'
+import { listLinks, createLink, linkStats, deleteLink, logout as apiLogout, me, token } from './api'
+import Auth from './components/Auth'
 import CreateForm from './components/CreateForm'
 import LinkRow from './components/LinkRow'
 import Stats from './components/Stats'
@@ -32,6 +33,16 @@ const STRINGS = {
     minAgo: 'm ago',
     hourAgo: 'h ago',
     dayAgo: 'd ago',
+    authTag: 'Log in to shorten links and see your click analytics.',
+    logIn: 'Log in',
+    signUp: 'Sign up',
+    namePlaceholder: 'Your name',
+    emailPlaceholder: 'Email',
+    passwordPlaceholder: 'Password',
+    pleaseWait: 'Please wait...',
+    createAccount: 'Create account',
+    logOut: 'Log out',
+    booting: 'Loading...',
   },
   de: {
     tagline: 'URL kürzen und zusehen, wie die Klicks reinkommen.',
@@ -60,6 +71,16 @@ const STRINGS = {
     minAgo: ' min',
     hourAgo: ' h',
     dayAgo: ' T',
+    authTag: 'Melde dich an, um Links zu kürzen und deine Klick-Statistiken zu sehen.',
+    logIn: 'Anmelden',
+    signUp: 'Registrieren',
+    namePlaceholder: 'Dein Name',
+    emailPlaceholder: 'E-Mail',
+    passwordPlaceholder: 'Passwort',
+    pleaseWait: 'Einen Moment...',
+    createAccount: 'Konto erstellen',
+    logOut: 'Abmelden',
+    booting: 'Lädt...',
   },
   sl: {
     tagline: 'Skrajšajte URL in glejte, kako se nabirajo kliki.',
@@ -88,6 +109,16 @@ const STRINGS = {
     minAgo: ' min',
     hourAgo: ' h',
     dayAgo: ' d',
+    authTag: 'Prijavite se za krajšanje povezav in ogled statistike klikov.',
+    logIn: 'Prijava',
+    signUp: 'Registracija',
+    namePlaceholder: 'Vaše ime',
+    emailPlaceholder: 'E-pošta',
+    passwordPlaceholder: 'Geslo',
+    pleaseWait: 'Trenutek...',
+    createAccount: 'Ustvari račun',
+    logOut: 'Odjava',
+    booting: 'Nalaganje...',
   },
 }
 
@@ -101,6 +132,8 @@ function loadLang() {
 
 export default function App() {
   const [lang, setLang] = useState(loadLang)
+  const [user, setUser] = useState(null)
+  const [booting, setBooting] = useState(true)
   const [links, setLinks] = useState([])
   const [selected, setSelected] = useState(null)
   const [stats, setStats] = useState(null)
@@ -129,9 +162,33 @@ export default function App() {
   }
 
   useEffect(() => {
-    refresh()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (!token.get()) {
+      setBooting(false)
+      return
+    }
+    me()
+      .then(setUser)
+      .catch(() => token.clear())
+      .finally(() => setBooting(false))
   }, [])
+
+  useEffect(() => {
+    if (user) refresh()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user])
+
+  async function handleLogout() {
+    try {
+      await apiLogout()
+    } catch {
+      /* ignore, we're clearing the token either way */
+    }
+    token.clear()
+    setUser(null)
+    setLinks([])
+    setSelected(null)
+    setStats(null)
+  }
 
   async function handleCreate(url, slug) {
     const created = await createLink(url, slug)
@@ -161,35 +218,57 @@ export default function App() {
     refresh()
   }
 
+  const langToggle = (
+    <div className="langToggle" role="group" aria-label="Language">
+      <button
+        type="button"
+        className={lang === 'en' ? 'langToggle__btn langToggle__btn--on' : 'langToggle__btn'}
+        onClick={() => switchLang('en')}
+      >
+        EN
+      </button>
+      <button
+        type="button"
+        className={lang === 'de' ? 'langToggle__btn langToggle__btn--on' : 'langToggle__btn'}
+        onClick={() => switchLang('de')}
+      >
+        DE
+      </button>
+      <button
+        type="button"
+        className={lang === 'sl' ? 'langToggle__btn langToggle__btn--on' : 'langToggle__btn'}
+        onClick={() => switchLang('sl')}
+      >
+        SL
+      </button>
+    </div>
+  )
+
+  if (booting) {
+    return <div className="boot">{t.booting}</div>
+  }
+
+  if (!user) {
+    return (
+      <div className="app app--auth">
+        <div className="mastheadTop mastheadTop--auth">{langToggle}</div>
+        <Auth onAuthed={setUser} t={t} />
+      </div>
+    )
+  }
+
   return (
     <div className="app">
       <header className="masthead">
         <div className="mastheadTop">
           <div className="brand">
-            <span className="brand__mark">↳</span>
+            <span className="brand__mark">-&gt;</span>
             <span className="brand__name">Linkshort</span>
           </div>
-          <div className="langToggle" role="group" aria-label="Language">
-            <button
-              type="button"
-              className={lang === 'en' ? 'langToggle__btn langToggle__btn--on' : 'langToggle__btn'}
-              onClick={() => switchLang('en')}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              className={lang === 'de' ? 'langToggle__btn langToggle__btn--on' : 'langToggle__btn'}
-              onClick={() => switchLang('de')}
-            >
-              DE
-            </button>
-            <button
-              type="button"
-              className={lang === 'sl' ? 'langToggle__btn langToggle__btn--on' : 'langToggle__btn'}
-              onClick={() => switchLang('sl')}
-            >
-              SL
+          <div className="masthead__actions">
+            {langToggle}
+            <button type="button" className="logoutBtn" onClick={handleLogout}>
+              {t.logOut}
             </button>
           </div>
         </div>
@@ -214,6 +293,7 @@ export default function App() {
               onSelect={selectLink}
               onDelete={handleDelete}
               t={t}
+              lang={lang}
             />
           ))}
         </section>

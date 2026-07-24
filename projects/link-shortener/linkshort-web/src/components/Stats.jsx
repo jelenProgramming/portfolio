@@ -1,9 +1,21 @@
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
 import { BarChart3, Globe, Clock3, MousePointerClick } from 'lucide-react'
 
+// Bucket daily counts into weekly totals so the x-axis shows ~4-5 labels
+// instead of one per day.
+function toWeeklyBuckets(data) {
+  const buckets = []
+  for (let i = 0; i < data.length; i += 7) {
+    const week = data.slice(i, i + 7)
+    const count = week.reduce((sum, d) => sum + d.count, 0)
+    buckets.push({ label: week[0].day.slice(5), count })
+  }
+  return buckets
+}
+
 function ClicksChart({ data, t }) {
   if (!data.length) return <p className="stats__empty">{t.noClicks30}</p>
-  const rows = data.map((d) => ({ ...d, label: d.day.slice(5) }))
+  const rows = toWeeklyBuckets(data)
   return (
     <div className="chartwrap">
       <ResponsiveContainer width="100%" height={180}>
@@ -15,7 +27,7 @@ function ClicksChart({ data, t }) {
             </linearGradient>
           </defs>
           <CartesianGrid stroke="#26304a" strokeDasharray="3 3" vertical={false} />
-          <XAxis dataKey="label" stroke="#6b7896" fontSize={11} tickLine={false} axisLine={false} interval="preserveStartEnd" />
+          <XAxis dataKey="label" stroke="#6b7896" fontSize={12} tickLine={false} axisLine={false} />
           <YAxis stroke="#6b7896" fontSize={11} tickLine={false} axisLine={false} allowDecimals={false} width={34} />
           <Tooltip
             cursor={{ stroke: '#3b4666' }}
