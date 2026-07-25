@@ -61,8 +61,8 @@ const projects = [
     url: 'https://sql-playground-weld.vercel.app',
     source: 'https://github.com/jelenProgramming/projects/tree/main/projects/sql-playground',
     desc: {
-      en: 'Write and run real SQL in the browser: SQLite compiled to WebAssembly, a live schema explorer, and 12 guided exercises checked against actual result sets, so any correct query passes. TypeScript throughout, 58 unit tests with Vitest.',
-      de: 'Echtes SQL im Browser schreiben und ausführen: SQLite als WebAssembly, ein Schema-Explorer und 12 Übungen, die gegen echte Ergebnismengen geprüft werden, jede korrekte Abfrage zählt. Durchgehend TypeScript, 58 Unit-Tests mit Vitest.',
+      en: 'Write and run real SQL against a database that lives entirely in the browser. SQLite compiled to WebAssembly, TypeScript, 12 guided exercises. Answers are checked against actual result sets, so any query returning the right rows passes.',
+      de: 'Echtes SQL schreiben und ausführen, gegen eine Datenbank komplett im Browser. SQLite als WebAssembly, TypeScript, 12 Übungen. Geprüft wird gegen echte Ergebnismengen, jede Abfrage mit dem richtigen Resultat zählt.',
     },
   },
   {
@@ -71,8 +71,8 @@ const projects = [
     url: 'https://cs-courses.vercel.app',
     source: 'https://github.com/jelenProgramming/projects/tree/main/projects/cs-courses',
     desc: {
-      en: '118-topic interactive reference for core CS: algorithms, data structures, calculus, discrete math and more. 52 live visualizers, two study modes, KaTeX math, in English, German and Slovene.',
-      de: '118 Themen als interaktives Nachschlagewerk für die zentrale Informatik: Algorithmen, Datenstrukturen, Analysis, diskrete Mathematik und mehr. 52 Live-Visualisierungen, zwei Lernmodi, KaTeX für Formeln, auf Englisch, Deutsch und Slowenisch.',
+      en: 'An interactive reference for core computer science: algorithms, data structures, calculus and discrete maths. React with KaTeX for the formulas and 52 visualisers you can step through. Built because static lecture PDFs never show you what an algorithm actually does.',
+      de: 'Ein interaktives Nachschlagewerk für die Kerninformatik: Algorithmen, Datenstrukturen, Analysis, diskrete Mathematik. React mit KaTeX für Formeln und 52 Visualisierungen zum Durchsteppen. Entstanden, weil statische PDFs nie zeigen, was ein Algorithmus tatsächlich tut.',
     },
   },
   {
@@ -81,8 +81,8 @@ const projects = [
     url: 'https://linkshort-web-six.vercel.app',
     source: 'https://github.com/jelenProgramming/projects/tree/main/projects/link-shortener',
     desc: {
-      en: 'A URL shortener that logs every click without hoarding visitor data. The last octet of each IP is zeroed before the row is ever written, and a scheduled command deletes clicks older than 90 days, so the referrer charts and per-day counts still work but nothing precise sits in the database waiting to leak. Laravel API, React dashboard, Sanctum tokens for link ownership.',
-      de: 'Ein URL-Shortener, der jeden Klick protokolliert, ohne Besucherdaten zu horten. Das letzte Oktett jeder IP wird genullt, bevor die Zeile überhaupt geschrieben wird, und ein geplanter Befehl löscht Klicks, die älter als 90 Tage sind. Referrer-Statistiken und Tageszahlen funktionieren weiterhin, aber nichts Genaues liegt in der Datenbank herum. Laravel-API, React-Dashboard, Sanctum-Tokens für die Link-Verwaltung.',
+      en: 'Shortens URLs and logs every click, with per-day counts and referrer breakdowns. Laravel API, React dashboard, Sanctum tokens for link ownership. Analytics usually means hoarding visitor data, so each IP loses its last octet before the row is written and clicks are deleted after 90 days.',
+      de: 'Kürzt URLs und protokolliert jeden Klick, mit Tageszahlen und Referrer-Auswertung. Laravel-API, React-Dashboard, Sanctum-Tokens für die Link-Verwaltung. Statistik heißt sonst Datensammeln, deshalb wird das letzte Oktett jeder IP vor dem Speichern genullt und Klicks nach 90 Tagen gelöscht.',
     },
   },
   {
@@ -91,8 +91,8 @@ const projects = [
     url: 'https://job-tracker-web-fawn.vercel.app',
     source: 'https://github.com/jelenProgramming/projects/tree/main/projects/job-tracker',
     desc: {
-      en: 'Applications move wishlist to applied to interview to offer, and every status change writes itself into a timeline you can edit later. What I would actually point at is the authorization: ownership checks live in Laravel Policies instead of being copy-pasted into each controller method, and the Pest suite proves it by creating a second user and asserting a 403 on every single endpoint.',
-      de: 'Bewerbungen wandern von der Wunschliste über beworben und Gespräch bis zum Angebot, und jeder Statuswechsel schreibt sich selbst in eine Timeline, die sich später bearbeiten lässt. Zeigen würde ich eigentlich auf die Autorisierung: Die Besitzprüfungen stecken in Laravel-Policies, statt in jede Controller-Methode kopiert zu werden, und die Pest-Suite weist das nach, indem sie einen zweiten Nutzer anlegt und bei jedem Endpoint einen 403 erwartet.',
+      en: 'Tracks job applications from wishlist through applied, interview and offer, writing every status change into an editable timeline. React frontend, Laravel API, Sanctum auth. The interesting part is authorisation: ownership lives in Laravel Policies, and a Pest suite creates a second user to assert a 403 on every endpoint.',
+      de: 'Verfolgt Bewerbungen von der Wunschliste über beworben und Gespräch bis zum Angebot und schreibt jeden Statuswechsel in eine bearbeitbare Timeline. React-Frontend, Laravel-API, Sanctum. Interessant ist die Autorisierung: Besitzprüfungen stecken in Policies, und eine Pest-Suite legt einen zweiten Nutzer an und erwartet bei jedem Endpoint 403.',
     },
   },
   {
@@ -101,8 +101,8 @@ const projects = [
     url: 'https://invoicer-web-five.vercel.app',
     source: 'https://github.com/jelenProgramming/projects/tree/main/projects/invoicer',
     desc: {
-      en: 'Clients, invoices, line items, and a PDF at the end of it. Money was the part worth being careful about: subtotal, tax and total are model accessors computed from the line items rather than columns anyone can update independently, so a stored total can never quietly disagree with the rows above it. An invoice and all its items are written in one request, and dompdf renders the document server-side off a Blade template.',
-      de: 'Kunden, Rechnungen, Positionen, und am Ende ein PDF. Sorgfalt brauchte vor allem das Rechnen mit Geld: Zwischensumme, Steuer und Gesamtbetrag sind Model-Accessors, die aus den Positionen berechnet werden, statt Spalten, die sich unabhängig ändern lassen. So kann ein gespeicherter Gesamtbetrag nie stillschweigend von den Zeilen darüber abweichen. Eine Rechnung wird samt aller Positionen in einem einzigen Request geschrieben, und dompdf rendert das Dokument serverseitig aus einem Blade-Template.',
+      en: 'Manages clients, invoices and line items, then renders the invoice to PDF. Laravel with dompdf server-side, React frontend. Totals are model accessors computed from the line items rather than stored columns, so a saved total can never quietly disagree with the rows above it.',
+      de: 'Verwaltet Kunden, Rechnungen und Positionen und rendert die Rechnung als PDF. Laravel mit dompdf serverseitig, React-Frontend. Summen sind Model-Accessors aus den Positionen statt gespeicherter Spalten, damit ein Gesamtbetrag nie stillschweigend von den Zeilen abweicht.',
     },
   },
   {
@@ -111,8 +111,8 @@ const projects = [
     url: 'https://deutsch-trainer-orcin.vercel.app',
     source: 'https://github.com/jelenProgramming/projects/tree/main/projects/deutsch-trainer',
     desc: {
-      en: 'German verb drill built around the two things that actually trip learners up: the haben/sein split in the Perfekt, and separable prefixes. Cards are picked by a five-box Leitner scheme kept in localStorage, so a verb you keep missing comes back sooner and one you know stops wasting your time. Wrong answers show a character-level diff rather than just the right form.',
-      de: 'Verbtrainer für genau die Stellen, an denen es hakt: die Wahl zwischen haben und sein im Perfekt und trennbare Präfixe. Die Auswahl läuft über ein Leitner-System mit fünf Fächern im localStorage, ein Verb, das man ständig falsch hat, kommt früher zurück, ein sitzendes seltener. Bei Fehlern erscheint ein zeichengenauer Vergleich statt nur der richtigen Form.',
+      en: 'A German verb drill: type the conjugated form and get instant feedback. React and Vite, with a five-box Leitner scheme kept in localStorage. It targets where learners actually fail instead of drilling everything equally, so it leans on the haben/sein split in the Perfekt and on separable prefixes.',
+      de: 'Ein Verbtrainer: konjugierte Form eintippen, sofort Rückmeldung bekommen. React und Vite, mit Leitner-System in fünf Fächern im localStorage. Geübt wird dort, wo es wirklich hakt, statt alles gleich oft: die Wahl zwischen haben und sein im Perfekt und trennbare Präfixe.',
     },
   },
   {
@@ -121,8 +121,8 @@ const projects = [
     url: 'https://github-dev-card-generator-gamma.vercel.app',
     source: 'https://github.com/jelenProgramming/projects/tree/main/projects/devcard',
     desc: {
-      en: 'Look up any GitHub user and get their stats, best repos and language mix, saveable as a PNG. Language shares are weighted by bytes written rather than repo count, so one real Rust project does not lose to twenty abandoned HTML scratchpads.',
-      de: 'Beliebige GitHub-Nutzer nachschlagen: Statistiken, beste Repos und Sprachverteilung, als PNG speicherbar. Die Sprachanteile zählen geschriebene Bytes statt Repos, damit ein echtes Rust-Projekt nicht gegen zwanzig verwaiste HTML-Spielwiesen verliert.',
+      en: 'Look up any GitHub account and see its stats, top repositories and language mix without leaving the couch. React against the GitHub API, exportable as a PNG. Language shares are weighted by bytes written rather than repo count, so one real Rust project outranks twenty abandoned HTML scratchpads.',
+      de: 'Beliebige GitHub-Konten nachschlagen und Statistiken, Top-Repos und Sprachverteilung sehen, ohne aufzustehen. React auf der GitHub-API, als PNG exportierbar. Sprachanteile zählen geschriebene Bytes statt Repos, damit ein echtes Rust-Projekt zwanzig verwaiste HTML-Spielwiesen schlägt.',
     },
   },
   {
@@ -131,8 +131,8 @@ const projects = [
     url: 'https://weather-app-jelen.vercel.app',
     source: 'https://github.com/jelenProgramming/projects/tree/main/projects/weather-app',
     desc: {
-      en: 'Search weather by city, temperature, humidity, wind and conditions. Bilingual EN/DE.',
-      de: 'Wetter nach Stadt suchen, Temperatur, Luftfeuchte, Wind und Bedingungen. Zweisprachig EN/DE.',
+      en: 'Current conditions and forecast for any location, aggregated across several weather models instead of trusting one. React and Vite against public forecast APIs. A single provider is often confidently wrong, so agreement between models is the more honest signal.',
+      de: 'Aktuelles Wetter und Vorhersage für jeden Ort, aggregiert aus mehreren Modellen statt nur einem. React und Vite auf öffentlichen Wetter-APIs. Ein einzelner Anbieter liegt oft selbstbewusst daneben, die Übereinstimmung mehrerer Modelle ist das ehrlichere Signal.',
     },
   },
 ]
