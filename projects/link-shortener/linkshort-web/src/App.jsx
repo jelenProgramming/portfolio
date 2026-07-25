@@ -262,8 +262,7 @@ export default function App() {
       <header className="masthead">
         <div className="mastheadTop">
           <div className="brand">
-            <span className="brand__mark">-&gt;</span>
-            <span className="brand__name">Linkshort</span>
+            <span className="brand__name">Shortify</span>
           </div>
           <div className="masthead__actions">
             {langToggle}

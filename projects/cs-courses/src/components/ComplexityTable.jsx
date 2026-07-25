@@ -1,4 +1,5 @@
 import { useLang } from '../i18n.jsx'
+import { mathify } from './Math.jsx'
 
 /**
  * Renders a best/average/worst complexity table, auto-merging adjacent rows that
@@ -54,7 +55,7 @@ export default function ComplexityTable({ rows = [] }) {
       </table>
       {notes.length > 0 && (
         <div className="note" style={{ marginTop: 12 }}>
-          {notes.map((g, i) => <div key={i}>{t(g.note)}</div>)}
+          {notes.map((g, i) => <div key={i} dangerouslySetInnerHTML={{ __html: mathify(t(g.note)) }} />)}
         </div>
       )}
     </>

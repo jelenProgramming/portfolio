@@ -29,7 +29,7 @@ const COURSES = [
     'Rosen, K. H. (2019). Discrete Mathematics and Its Applications, 8th ed. McGraw-Hill.',
   ]},
   { name: { en: 'Mathematical Analysis', de: 'Mathematische Analysis' }, refs: [
-    'Course lecture notes: limits & continuity, derivatives, integrals, sequences & series.',
+    'Stewart, J. (2015). Calculus, 8th ed. Cengage Learning.',
   ]},
   { name: { en: 'Databases I', de: 'Datenbanken I' }, refs: [
     'Connolly & Begg (2015). Database Systems, 6th ed. Pearson.',

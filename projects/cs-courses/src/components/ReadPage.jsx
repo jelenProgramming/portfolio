@@ -32,6 +32,14 @@ export default function ReadPage({ intro = [], defs = [], how = [], paper = [], 
       </ol>
     </div>
   )
+  const paperEl = paper.length > 0 && (
+    <div className="panel">
+      <h2 className="section">{tk('paperTrace')}</h2>
+      <ol className="prose" style={{ paddingLeft: 20, marginTop: 12, marginBottom: 0 }}>
+        {paper.map((s, i) => <li key={i} dangerouslySetInnerHTML={{ __html: mathify(t(s)) }} />)}
+      </ol>
+    </div>
+  )
   const pseudoEl = pseudocode && (
     <div className="panel"><h2 className="section">{tk('pseudocode')}</h2><pre className="code" style={{ marginTop: 12 }}>{pseudocode}</pre></div>
   )
@@ -58,6 +66,7 @@ export default function ReadPage({ intro = [], defs = [], how = [], paper = [], 
         {defs.length > 0 && <DefCards defs={defs} />}
         {introEl && <Expandable calm={calm} open={isOpen('intro')} onToggle={() => toggle('intro')} label={t({ en: 'full description', de: 'volle Beschreibung' })}>{introEl}</Expandable>}
         {howEl && <Expandable calm={calm} open={isOpen('how')} onToggle={() => toggle('how')} label={tk('howItWorks')}>{howEl}</Expandable>}
+        {paperEl && <Expandable calm={calm} open={isOpen('paper')} onToggle={() => toggle('paper')} label={tk('paperTrace')}>{paperEl}</Expandable>}
         {example && (
           <div className="panel"><h2 className="section">{tk('workedExample')}</h2><div style={{ marginTop: 12 }}>{example}</div></div>
         )}
@@ -72,7 +81,7 @@ export default function ReadPage({ intro = [], defs = [], how = [], paper = [], 
         )}
         {pitfalls.length > 0 && (
           <div className="panel">
-            <h3 className="section">{tk('examTraps')}</h3>
+            <h3 className="section">{tk('pitfalls')}</h3>
             <ul className="prose" style={{ paddingLeft: 18, margin: 0 }}>
               {pitfalls.map((p, i) => <li key={i} dangerouslySetInnerHTML={{ __html: mathify(t(p)) }} />)}
             </ul>

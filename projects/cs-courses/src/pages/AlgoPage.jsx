@@ -50,7 +50,7 @@ export default function AlgoPage() {
             </button>
           </div>
         </div>
-        <h1 className="page-title">{algo.star ? '★ ' : ''}{algo.name}</h1>
+        <h1 className="page-title">{algo.name}</h1>
         {algo.tagline && <p className="page-desc">{t(algo.tagline)}</p>}
       </div>
 

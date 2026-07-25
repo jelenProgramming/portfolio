@@ -1,5 +1,5 @@
 // Web Foundations: CSS, JavaScript, async, security, frameworks.
-// Original explanations matched to the curriculum topics, not copied from any slides.
+// Original explanations of standard topics, written from scratch.
 export const webContent = {
   'css': {
     tldr: {

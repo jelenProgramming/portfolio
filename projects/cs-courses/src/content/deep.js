@@ -1,6 +1,6 @@
-// Deep-enrichment overrides: richer versions of read topics, with the by-hand
-// methods that show up as exam questions written as original notes (never the
-// literal question). Spread LAST in content.js so these win over the base entry.
+// Deep-enrichment overrides: richer versions of read topics, including the
+// by-hand methods, written as original notes. Spread LAST in content.js so
+// these win over the base entry.
 export const deepContent = {
   'hash-table': {
     tldr: { en: 'Stores key-value pairs by running the key through a <strong>hash function</strong> to pick a bucket. <strong>O(1) average</strong> for insert/lookup/delete, <strong>O(n) worst case</strong> when everything collides. The average is why hash tables are everywhere.', de: 'Speichert Schlüssel-Wert-Paare, indem der Schlüssel über eine <strong>Hashfunktion</strong> einen Behälter wählt. <strong>O(1) im Schnitt</strong>, <strong>O(n) im schlechtesten Fall</strong>, wenn alles kollidiert.', sl: 'Shrani pare ključ-vrednost tako, da ključ požene skozi <strong>zgoščevalno funkcijo</strong>, ki izbere predalček. <strong>O(1) povprečno</strong> za vstavljanje/iskanje/brisanje, <strong>O(n) v najslabšem primeru</strong>, ko vse trči. Povprečje je razlog, da so razpršene tabele povsod.' },

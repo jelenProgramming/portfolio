@@ -10,8 +10,8 @@ const HERO = {
     de: 'Jeder wichtige Algorithmus und jede Datenstruktur, die dir im Informatikstudium begegnet, Schritt für Schritt animiert, mit einer verständlichen Erklärung zu jedem Zug. Gebaut für den Moment, in dem es bei dir endlich Klick macht.',
   },
   tip: {
-    en: '<strong>Tip:</strong> algorithms marked ★ are the ones most likely to show up as "trace this by hand" exam questions - Dijkstra, Floyd-Warshall, Huffman, edit distance, LZW.',
-    de: '<strong>Tipp:</strong> Mit ★ markierte Algorithmen kommen am ehesten als „von Hand nachvollziehen"-Prüfungsaufgaben vor - Dijkstra, Floyd-Warshall, Huffman, Editierdistanz, LZW.',
+    en: '<strong>Tip:</strong> the table-driven algorithms reward tracing on paper at least once - Dijkstra, Floyd-Warshall, Huffman, edit distance and LZW all become obvious once you have filled the table by hand.',
+    de: '<strong>Tipp:</strong> Die tabellengetriebenen Algorithmen lohnen sich mindestens einmal auf Papier - Dijkstra, Floyd-Warshall, Huffman, Editierdistanz und LZW werden klar, sobald man die Tabelle einmal von Hand ausgefüllt hat.',
   },
 }
 

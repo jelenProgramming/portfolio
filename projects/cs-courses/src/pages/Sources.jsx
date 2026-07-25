@@ -93,7 +93,7 @@ export default function Sources() {
 
       <div className="note" style={{ marginTop: 20 }}>
         {t({
-          en: 'Named theorems are stated on the relevant topic pages - e.g. the Dirichlet / pigeonhole principle, inclusion-exclusion, the binomial theorem, and the inference rules (Modus ponens, Modus tollens, disjunctive & hypothetical syllogism) - with the curriculum\'s Slovenian terminology preserved where it aids exam recognition.',
+          en: 'Named theorems are stated on the relevant topic pages - e.g. the Dirichlet / pigeonhole principle, inclusion-exclusion, the binomial theorem, and the inference rules (Modus ponens, Modus tollens, disjunctive & hypothetical syllogism) - with the Slovenian terminology given alongside the English where it helps recognition.',
           de: 'Benannte Sätze stehen auf den jeweiligen Themenseiten - z.B. das Dirichlet- / Schubfachprinzip, Inklusion-Exklusion, der binomische Satz und die Schlussregeln (Modus ponens, Modus tollens, disjunktiver & hypothetischer Syllogismus).',
         })}
       </div>

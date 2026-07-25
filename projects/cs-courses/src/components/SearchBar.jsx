@@ -61,7 +61,7 @@ export default function SearchBar() {
               onMouseDown={() => go(a.slug)}
               onMouseEnter={() => { setHi(i); prefetchComponent(a.slug) }}
             >
-              <span className="search-result-name">{a.star ? '★ ' : ''}{a.name}</span>
+              <span className="search-result-name">{a.name}</span>
               <span className="search-result-course">{t(COURSE_LABELS[a.course]) || a.course}</span>
             </button>
           ))}

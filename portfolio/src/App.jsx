@@ -76,23 +76,23 @@ const projects = [
     },
   },
   {
-    name: 'Link Shortener', featured: true,
+    name: 'Shortify', featured: true,
     tags: ['React', 'Laravel', 'MySQL', 'REST API'],
     url: 'https://linkshort-web-six.vercel.app',
     source: 'https://github.com/jelenProgramming/projects/tree/main/projects/link-shortener',
     desc: {
-      en: 'Create short URLs and track every click. Full-stack: a Laravel REST API with per-link analytics, clicks by day, top referrers, recent visits, and a React dashboard on Vercel.',
-      de: 'Kurz-URLs erstellen und jeden Klick verfolgen. Full-Stack: eine Laravel-REST-API mit Statistiken pro Link, Klicks pro Tag, Top-Referrer, letzte Besuche, und ein React-Dashboard auf Vercel.',
+      en: 'A URL shortener that logs every click without hoarding visitor data. The last octet of each IP is zeroed before the row is ever written, and a scheduled command deletes clicks older than 90 days, so the referrer charts and per-day counts still work but nothing precise sits in the database waiting to leak. Laravel API, React dashboard, Sanctum tokens for link ownership.',
+      de: 'Ein URL-Shortener, der jeden Klick protokolliert, ohne Besucherdaten zu horten. Das letzte Oktett jeder IP wird genullt, bevor die Zeile überhaupt geschrieben wird, und ein geplanter Befehl löscht Klicks, die älter als 90 Tage sind. Referrer-Statistiken und Tageszahlen funktionieren weiterhin, aber nichts Genaues liegt in der Datenbank herum. Laravel-API, React-Dashboard, Sanctum-Tokens für die Link-Verwaltung.',
     },
   },
   {
-    name: 'Job Tracker', featured: true,
-    tags: ['React', 'Laravel', 'Sanctum', 'MySQL'],
+    name: 'JobTrack', featured: true,
+    tags: ['React', 'Laravel', 'Sanctum', 'Pest'],
     url: 'https://job-tracker-web-fawn.vercel.app',
     source: 'https://github.com/jelenProgramming/projects/tree/main/projects/job-tracker',
     desc: {
-      en: 'Track job applications through every stage, from wishlist to offer. Auth with Laravel Sanctum, kanban-style status, company management, and an event timeline per application.',
-      de: 'Bewerbungen durch jede Phase verfolgen, von der Wunschliste bis zum Angebot. Auth mit Laravel Sanctum, Status im Kanban-Stil, Firmenverwaltung und eine Ereignis-Timeline pro Bewerbung.',
+      en: 'Applications move wishlist to applied to interview to offer, and every status change writes itself into a timeline you can edit later. What I would actually point at is the authorization: ownership checks live in Laravel Policies instead of being copy-pasted into each controller method, and the Pest suite proves it by creating a second user and asserting a 403 on every single endpoint.',
+      de: 'Bewerbungen wandern von der Wunschliste über beworben und Gespräch bis zum Angebot, und jeder Statuswechsel schreibt sich selbst in eine Timeline, die sich später bearbeiten lässt. Zeigen würde ich eigentlich auf die Autorisierung: Die Besitzprüfungen stecken in Laravel-Policies, statt in jede Controller-Methode kopiert zu werden, und die Pest-Suite weist das nach, indem sie einen zweiten Nutzer anlegt und bei jedem Endpoint einen 403 erwartet.',
     },
   },
   {
@@ -101,8 +101,8 @@ const projects = [
     url: 'https://invoicer-web-five.vercel.app',
     source: 'https://github.com/jelenProgramming/projects/tree/main/projects/invoicer',
     desc: {
-      en: 'Create clients and invoices, then export a clean PDF. Full-stack: a Laravel API with token auth (Sanctum) and server-side PDF generation, with a React dashboard on top.',
-      de: 'Kunden und Rechnungen anlegen und als sauberes PDF exportieren. Full-Stack: eine Laravel-API mit Token-Authentifizierung (Sanctum) und serverseitiger PDF-Erzeugung, dazu ein React-Dashboard.',
+      en: 'Clients, invoices, line items, and a PDF at the end of it. Money was the part worth being careful about: subtotal, tax and total are model accessors computed from the line items rather than columns anyone can update independently, so a stored total can never quietly disagree with the rows above it. An invoice and all its items are written in one request, and dompdf renders the document server-side off a Blade template.',
+      de: 'Kunden, Rechnungen, Positionen, und am Ende ein PDF. Sorgfalt brauchte vor allem das Rechnen mit Geld: Zwischensumme, Steuer und Gesamtbetrag sind Model-Accessors, die aus den Positionen berechnet werden, statt Spalten, die sich unabhängig ändern lassen. So kann ein gespeicherter Gesamtbetrag nie stillschweigend von den Zeilen darüber abweichen. Eine Rechnung wird samt aller Positionen in einem einzigen Request geschrieben, und dompdf rendert das Dokument serverseitig aus einem Blade-Template.',
     },
   },
   {
@@ -116,13 +116,13 @@ const projects = [
     },
   },
   {
-    name: 'GitHub Dev Card', featured: false,
+    name: 'GitHub Dev Tracker', featured: false,
     tags: ['React', 'Vite', 'GitHub API'],
     url: 'https://github-dev-card-generator-gamma.vercel.app',
     source: 'https://github.com/jelenProgramming/projects/tree/main/projects/devcard',
     desc: {
-      en: 'Enter any GitHub username and generate a shareable developer card with stats, top languages and repo count.',
-      de: 'GitHub-Benutzernamen eingeben und eine teilbare Entwicklerkarte mit Statistiken, Top-Sprachen und Repo-Anzahl generieren.',
+      en: 'Look up any GitHub user and get their stats, best repos and language mix, saveable as a PNG. Language shares are weighted by bytes written rather than repo count, so one real Rust project does not lose to twenty abandoned HTML scratchpads.',
+      de: 'Beliebige GitHub-Nutzer nachschlagen: Statistiken, beste Repos und Sprachverteilung, als PNG speicherbar. Die Sprachanteile zählen geschriebene Bytes statt Repos, damit ein echtes Rust-Projekt nicht gegen zwanzig verwaiste HTML-Spielwiesen verliert.',
     },
   },
   {

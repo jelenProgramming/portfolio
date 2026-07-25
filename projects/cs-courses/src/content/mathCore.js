@@ -71,7 +71,7 @@ export const mathCoreContent = {
   },
   'crt': {
     tldr: { en: 'The Chinese Remainder Theorem reconstructs a unique number from its remainders modulo several <strong>coprime</strong> moduli. If x≡a₁(mod m₁) and x≡a₂(mod m₂), there is exactly one x mod m₁m₂.', de: 'Der chinesische Restsatz rekonstruiert eine eindeutige Zahl aus ihren Resten modulo mehrerer <strong>teilerfremder</strong> Moduln.' },
-    when: { en: 'Speeding up RSA (CRT optimization), combining modular computations, and many number-theory exam problems.', de: 'RSA-Beschleunigung (CRT-Optimierung), Kombination modularer Berechnungen und viele zahlentheoretische Aufgaben.' },
+    when: { en: 'Speeding up RSA (CRT optimization), combining modular computations, and many classic number-theory problems.', de: 'RSA-Beschleunigung (CRT-Optimierung), Kombination modularer Berechnungen und viele klassische zahlentheoretische Aufgaben.' },
     how: [
       { en: 'Given x ≡ aᵢ (mod mᵢ) for pairwise-coprime mᵢ, let M = product of all mᵢ.', de: 'Gegeben x ≡ aᵢ (mod mᵢ) für paarweise teilerfremde mᵢ, sei M = Produkt aller mᵢ.' },
       { en: 'For each i compute Mᵢ = M/mᵢ and its inverse mod mᵢ.', de: 'Für jedes i Mᵢ = M/mᵢ und sein Inverses mod mᵢ berechnen.' },
@@ -141,7 +141,7 @@ export const mathCoreContent = {
   'relations': {
     tldr: { en: 'A relation R on a set A is any set of ordered pairs from A×A. Its <strong>properties</strong> classify it: reflexive, symmetric, transitive (and more). The three together define an <strong>equivalence relation</strong>, which partitions A into disjoint classes.', de: 'Eine Relation R auf einer Menge A ist eine Menge geordneter Paare aus A×A. Ihre <strong>Eigenschaften</strong> klassifizieren sie: reflexiv, symmetrisch, transitiv. Alle drei zusammen definieren eine <strong>Äquivalenzrelation</strong>, die A in disjunkte Klassen teilt.' },
     intro: [
-      { en: 'A <strong>relation</strong> R ⊆ A×A relates element a to b when (a,b) ∈ R, written aRb. The exam tests whether a given relation has each property - here are the exact definitions:', de: 'Eine <strong>Relation</strong> R ⊆ A×A verbindet a mit b, wenn (a,b) ∈ R, geschrieben aRb. Die Prüfung testet, ob eine Relation jede Eigenschaft hat - hier die exakten Definitionen:' },
+      { en: 'A <strong>relation</strong> R ⊆ A×A relates element a to b when (a,b) ∈ R, written aRb. The usual task is to decide whether a given relation has each property - here are the exact definitions:', de: 'Eine <strong>Relation</strong> R ⊆ A×A verbindet a mit b, wenn (a,b) ∈ R, geschrieben aRb. Üblicherweise ist zu entscheiden, ob eine Relation jede Eigenschaft hat - hier die exakten Definitionen:' },
       { en: '<strong>Reflexive</strong>: aRa for every a ∈ A.   <strong>Irreflexive</strong>: never aRa.   <strong>Symmetric</strong>: aRb ⟹ bRa.   <strong>Asymmetric</strong>: aRb ⟹ ¬bRa.   <strong>Antisymmetric</strong>: (aRb ∧ bRa) ⟹ a = b.   <strong>Transitive</strong>: (aRb ∧ bRc) ⟹ aRc.', de: '<strong>Reflexiv</strong>: aRa für jedes a ∈ A.   <strong>Irreflexiv</strong>: nie aRa.   <strong>Symmetrisch</strong>: aRb ⟹ bRa.   <strong>Asymmetrisch</strong>: aRb ⟹ ¬bRa.   <strong>Antisymmetrisch</strong>: (aRb ∧ bRa) ⟹ a = b.   <strong>Transitiv</strong>: (aRb ∧ bRc) ⟹ aRc.' },
       { en: 'An <strong>equivalence relation</strong> is reflexive, symmetric AND transitive. It splits A into <strong>equivalence classes</strong> - disjoint subsets where everything is related (e.g. "has the same remainder mod 3" splits the integers into 3 classes). A <strong>partial order</strong> is reflexive, antisymmetric and transitive (e.g. ≤, or subset ⊆).', de: 'Eine <strong>Äquivalenzrelation</strong> ist reflexiv, symmetrisch UND transitiv. Sie teilt A in <strong>Äquivalenzklassen</strong>. Eine <strong>Halbordnung</strong> ist reflexiv, antisymmetrisch und transitiv (z.B. ≤ oder ⊆).' },
     ],
@@ -288,7 +288,7 @@ export const mathCoreContent = {
       { en: 'Tests (ratio, comparison, integral) decide convergence when it is not obvious.', de: 'Tests (Quotienten-, Vergleichs-, Integraltest) entscheiden Konvergenz.' },
     ],
     complexity: [
-      { case: { en: 'Geometric series', de: 'Geometrische Reihe' }, time: 'Σrⁿ = 1/(1-r)', space: '-', cls: 'best', note: { en: 'Converges iff |r|<1. The harmonic series Σ1/n diverges even though its terms → 0 - a famous trap.', de: 'Konvergiert gdw |r|<1. Die harmonische Reihe Σ1/n divergiert, obwohl die Glieder → 0 - eine berühmte Falle.' } },
+      { case: { en: 'Geometric series', de: 'Geometrische Reihe' }, time: 'Σrⁿ = 1/(1-r)', space: '-', cls: 'best', note: { en: 'Converges iff |r| &lt; 1. The harmonic series Σ1/n diverges even though its terms → 0 - a famous trap.', de: 'Konvergiert gdw |r| &lt; 1. Die harmonische Reihe Σ1/n divergiert, obwohl die Glieder → 0 - eine berühmte Falle.' } },
     ],
     pitfalls: [
       { en: 'Terms going to 0 does NOT guarantee the series converges (Σ1/n diverges). Necessary, not sufficient.', de: 'Glieder gegen 0 garantieren KEINE Konvergenz (Σ1/n divergiert). Notwendig, nicht hinreichend.' },
@@ -303,7 +303,7 @@ export const mathCoreContent = {
         body: { en: 'If f is continuous on [a,b] and differentiable on (a,b), then there is a point c where the tangent slope equals the average slope (the secant). Rolle is the special case f(a)=f(b).', de: 'Ist f auf [a,b] stetig und auf (a,b) differenzierbar, dann gibt es ein c, wo die Tangentensteigung der mittleren Steigung (Sekante) gleicht. Rolle ist der Sonderfall f(a)=f(b).' },
         formal: { tex: '\\exists\\, c \\in (a,b):\\; f^{\\prime}(c) = \\dfrac{f(b) - f(a)}{b - a}' } },
     ],
-    when: { en: 'These are existence theorems - they guarantee a point exists without telling you to compute much. They underpin Taylor\'s theorem, error bounds, and proofs that a function is constant/increasing. On exams you cite them by name to justify a step.', de: 'Existenzsätze - sie garantieren einen Punkt, ohne viel Rechnung. Sie stützen Taylors Satz, Fehlerschranken und Monotoniebeweise. In Prüfungen zitierst du sie namentlich.' },
+    when: { en: 'These are existence theorems - they guarantee a point exists without telling you to compute much. They underpin Taylor\'s theorem, error bounds, and proofs that a function is constant/increasing. In a written argument they are cited by name to justify a step.', de: 'Existenzsätze - sie garantieren einen Punkt, ohne viel Rechnung. Sie stützen Taylors Satz, Fehlerschranken und Monotoniebeweise. In einem Beweis zitiert man sie namentlich, um einen Schritt zu begründen.' },
     how: [
       { en: 'Check the hypotheses first: continuous on the CLOSED interval [a,b], differentiable on the OPEN interval (a,b).', de: 'Zürst die Voraussetzungen prüfen: stetig auf dem ABGESCHLOSSENEN [a,b], differenzierbar auf dem OFFENEN (a,b).' },
       { en: 'MVT: the guaranteed c has tangent parallel to the secant through the endpoints.', de: 'MWS: das garantierte c hat eine Tangente parallel zur Sekante durch die Endpunkte.' },
@@ -382,7 +382,7 @@ export const mathCoreContent = {
   },
   'master-theorem': {
     tldr: { en: 'A formula that instantly gives the Big-O of most divide-and-conquer recurrences $T(n)=a\\cdot T(\\tfrac{n}{b})+f(n)$, by comparing $f(n)$ against $n^{\\log_b a}$. Skips solving the recurrence by hand.', de: 'Eine Formel, die sofort die Big-O der meisten Teile-und-herrsche-Rekurrenzen $T(n)=a\\cdot T(\\tfrac{n}{b})+f(n)$ liefert.' },
-    when: { en: 'Analyzing any recursive divide-and-conquer algorithm: merge sort, binary search, Strassen, Karatsuba. The fastest way to a complexity answer on an exam.', de: 'Analyse jedes rekursiven Teile-und-herrsche-Algorithmus: Merge Sort, binäre Suche, Strassen, Karatsuba.' },
+    when: { en: 'Analyzing any recursive divide-and-conquer algorithm: merge sort, binary search, Strassen, Karatsuba. The fastest route from a recurrence to a complexity class.', de: 'Analyse jedes rekursiven Teile-und-herrsche-Algorithmus: Merge Sort, binäre Suche, Strassen, Karatsuba. Der schnellste Weg von einer Rekurrenz zur Komplexitätsklasse.' },
     how: [
       { en: 'Write the recurrence as T(n) = a∗T(n/b) + f(n): a subproblems of size n/b, plus f(n) work to combine.', de: 'Rekurrenz als T(n) = a∗T(n/b) + f(n) schreiben.' },
       { en: 'Compare f(n) with n^(log_b a).', de: 'f(n) mit n^(log_b a) vergleichen.' },

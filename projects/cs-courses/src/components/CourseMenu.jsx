@@ -78,7 +78,7 @@ export default function CourseMenu({ toggles }) {
                     onClick={() => setOpen(null)}
                     onMouseEnter={() => prefetchComponent(topic.slug)}
                   >
-                    <span>{topic.star ? '★ ' : ''}{topic.name}</span>
+                    <span>{topic.name}</span>
                     <span className={'tag ' + (topic.kind === 'viz' ? 'viz' : 'read')}
                       title={topic.kind === 'viz' ? tk('viz') : tk('read')}>
                       <KindIcon kind={topic.kind} />

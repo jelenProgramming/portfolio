@@ -41,8 +41,8 @@ export const ALGORITHMS = [
 
   v('bfs',            'Breadth-First Search', 'graphs', 'AIPS', { tagline: { en: 'Shortest path in hops', de: 'Kürzester Weg in Schritten', sl: 'Najkrajša pot po skokih' } }),
   v('dfs',            'Depth-First Search',   'graphs', 'AIPS', { tagline: { en: 'Go as deep as possible first', de: 'Zürst so tief wie möglich gehen', sl: 'Najprej čim globlje' } }),
-  v('dijkstra',       'Dijkstra',             'graphs', 'AIPS', { tagline: { en: 'Shortest path with dist[] and pred[] arrays', de: 'Kürzester Weg mit dist[]- und pred[]-Arrays', sl: 'Najkrajša pot s poljema dist[] in pred[]' }, star: true }),
-  v('floyd-warshall', 'Floyd-Warshall',       'graphs', 'AIPS', { tagline: { en: 'All-pairs: the two-matrix (D and P) exam classic', de: 'Alle Paare: der Zwei-Matrizen-Klassiker (D und P)', sl: 'Vsi pari: izpitni klasik z matrikama D in P' }, star: true }),
+  v('dijkstra',       'Dijkstra',             'graphs', 'AIPS', { tagline: { en: 'Shortest path with dist[] and pred[] arrays', de: 'Kürzester Weg mit dist[]- und pred[]-Arrays', sl: 'Najkrajša pot s poljema dist[] in pred[]' } }),
+  v('floyd-warshall', 'Floyd-Warshall',       'graphs', 'AIPS', { tagline: { en: 'All-pairs: the two-matrix (D and P) classic', de: 'Alle Paare: der Zwei-Matrizen-Klassiker (D und P)', sl: 'Vsi pari: klasika z matrikama D in P' } }),
   v('prim',           'Prim MST',             'graphs', 'AIPS', { tagline: { en: 'Minimum spanning tree, grow from a node', de: 'Minimaler Spannbaum, von einem Knoten aus', sl: 'Minimalno vpeto drevo, rast iz vozlišča' } }),
   v('kruskal',        'Kruskal MST',          'graphs', 'AIPS', { tagline: { en: 'MST by sorting edges plus union-find', de: 'MST durch Kantensortierung plus Union-Find', sl: 'MST z urejanjem povezav in union-find' } }),
   v('astar',          'A* Pathfinding',       'graphs', 'extra',{ tagline: { en: 'Dijkstra plus a heuristic, on a grid', de: 'Dijkstra plus Heuristik, auf einem Raster', sl: 'Dijkstra s hevristiko na mreži' } }),
@@ -62,17 +62,17 @@ export const ALGORITHMS = [
   v('kmp',            'Knuth-Morris-Pratt','strings', 'ARA', { tagline: { en: 'Prefix function, never backtrack the text', de: 'Präfixfunktion, kein Zurückspringen im Text', sl: 'Predponska funkcija, brez vračanja po besedilu' } }),
   v('boyer-moore',    'Boyer-Moore',      'strings', 'ARA', { tagline: { en: 'Bad-character jumps', de: 'Sprünge per Bad-Character-Regel', sl: 'Skoki po slabem znaku' } }),
   v('rabin-karp',     'Rabin-Karp',       'strings', 'ARA', { tagline: { en: 'Rolling hash matching', de: 'Abgleich per rollendem Hash', sl: 'Ujemanje s kotalečim zgoščevanjem' } }),
-  v('sunday',         'Sunday',           'strings', 'ARA', { tagline: { en: 'Shift by the char just past the window', de: 'Verschieben per Zeichen direkt hinter dem Fenster', sl: 'Premik po znaku tik za oknom' }, star: true }),
+  v('sunday',         'Sunday',           'strings', 'ARA', { tagline: { en: 'Shift by the char just past the window', de: 'Verschieben per Zeichen direkt hinter dem Fenster', sl: 'Premik po znaku tik za oknom' } }),
   v('horspool',       'Horspool',         'strings', 'ARA', { tagline: { en: 'Shift by the char at the window end', de: 'Verschieben per Zeichen am Fensterende', sl: 'Premik po znaku na koncu okna' } }),
 
-  v('edit-distance',  'Edit Distance',    'dp', 'ARA',  { tagline: { en: 'Wagner-Fischer DP table', de: 'Wagner-Fischer DP-Tabelle', sl: 'Tabela DP po Wagner-Fischerju' }, star: true }),
+  v('edit-distance',  'Edit Distance',    'dp', 'ARA',  { tagline: { en: 'Wagner-Fischer DP table', de: 'Wagner-Fischer DP-Tabelle', sl: 'Tabela DP po Wagner-Fischerju' } }),
   r('optimal-bst',    'Optimal BST',      'dp', 'AIPS', { tagline: { en: 'Optimal binary search trees', de: 'Optimale binäre Suchbäume', sl: 'Optimalna dvojiška iskalna drevesa' } }),
   r('knapsack',       '0/1 Knapsack',     'dp', 'AIPS', { tagline: { en: 'DP and branch-and-bound', de: 'DP und Branch-and-Bound', sl: 'DP ter razveji in omeji' } }),
   r('tsp',            'Travelling Salesman','dp', 'AIPS', { tagline: { en: 'The travelling salesman problem', de: 'Das Problem des Handlungsreisenden', sl: 'Problem trgovskega potnika' } }),
 
   v('rle',            'Run-Length Encoding','compression', 'ARA', { tagline: { en: 'The simplest compressor', de: 'Der einfachste Kompressor', sl: 'Najpreprostejši stiskalnik' } }),
-  v('huffman',        'Huffman Coding',     'compression', 'ARA', { tagline: { en: 'Optimal prefix codes plus tree', de: 'Optimale Präfixcodes plus Baum', sl: 'Optimalne predponske kode z drevesom' }, star: true }),
-  v('lzw',            'LZW',                'compression', 'ARA', { tagline: { en: 'Dictionary compression, traced live', de: 'Wörterbuch-Kompression, live nachvollzogen', sl: 'Slovarsko stiskanje, prikazano v živo' }, star: true }),
+  v('huffman',        'Huffman Coding',     'compression', 'ARA', { tagline: { en: 'Optimal prefix codes plus tree', de: 'Optimale Präfixcodes plus Baum', sl: 'Optimalne predponske kode z drevesom' } }),
+  v('lzw',            'LZW',                'compression', 'ARA', { tagline: { en: 'Dictionary compression, traced live', de: 'Wörterbuch-Kompression, live nachvollzogen', sl: 'Slovarsko stiskanje, prikazano v živo' } }),
   r('shannon-fano',   'Shannon-Fano',      'compression', 'ARA', { tagline: { en: 'Top-down prefix coding', de: 'Top-down-Präfixcodierung', sl: 'Predponsko kodiranje od zgoraj navzdol' } }),
   r('arithmetic',     'Arithmetic Coding', 'compression', 'ARA', { tagline: { en: 'Interval subdivision coding', de: 'Codierung durch Intervallteilung', sl: 'Kodiranje z delitvijo intervala' } }),
   r('lz77',           'LZ77 / LZ78',       'compression', 'ARA', { tagline: { en: 'Sliding-window dictionary compression', de: 'Wörterbuch-Kompression mit Schiebefenster', sl: 'Slovarsko stiskanje z drsnim oknom' } }),
@@ -92,7 +92,7 @@ export const ALGORITHMS = [
   r('strassen',       'Strassen Multiplication','divide', 'AIPS', { tagline: { en: 'Subcubic matrix multiplication', de: 'Subkubische Matrixmultiplikation', sl: 'Podkubično množenje matrik' } }),
   r('master-theorem', 'Master Theorem',       'divide', 'core', { tagline: { en: 'Solve divide-and-conquer recurrences', de: 'Rekurrenzen von Teile-und-herrsche lösen', sl: 'Reševanje rekurzij deli in vladaj' } }),
 
-  v('warshall',       'Warshall Closure',     'discrete', 'DS', { tagline: { en: 'Reachability matrix, boolean sibling of Floyd-Warshall', de: 'Erreichbarkeitsmatrix, boolesches Geschwister von Floyd-Warshall', sl: 'Matrika dosegljivosti, logični sorodnik Floyd-Warshalla' }, star: true }),
+  v('warshall',       'Warshall Closure',     'discrete', 'DS', { tagline: { en: 'Reachability matrix, boolean sibling of Floyd-Warshall', de: 'Erreichbarkeitsmatrix, boolesches Geschwister von Floyd-Warshall', sl: 'Matrika dosegljivosti, logični sorodnik Floyd-Warshalla' } }),
   v('euclid-gcd',     'Euclidean Algorithm',  'discrete', 'DS', { tagline: { en: 'Greatest common divisor by repeated remainder', de: 'Grösster gemeinsamer Teiler durch wiederholten Rest', sl: 'Največji skupni delitelj s ponavljajočim ostankom' } }),
   r('extended-euclid','Extended Euclid',      'discrete', 'DS', { tagline: { en: 'GCD plus Bezout coefficients and modular inverse', de: 'ggT plus Bezout-Koeffizienten und modulares Inverses', sl: 'GCD z Bezoutovima koeficientoma in modularnim inverzom' } }),
   v('modular-exp',    'Modular Exponentiation','discrete', 'DS', { tagline: { en: 'Fast power by squaring, mod m', de: 'Schnelle Potenz durch Quadrieren, mod m', sl: 'Hitro potenciranje s kvadriranjem, mod m' } }),
@@ -104,20 +104,20 @@ export const ALGORITHMS = [
   r('recurrences',    'Recurrence Relations', 'discrete', 'DS', { tagline: { en: 'Solve linear recurrences with the characteristic equation', de: 'Lineare Rekurrenzen mit der charakteristischen Gleichung lösen', sl: 'Reševanje linearnih rekurzij s karakteristično enačbo' } }),
   r('graph-theory',   'Graph Theory Basics',  'discrete', 'DS', { tagline: { en: 'Degree, trees, Euler vs Hamilton', de: 'Grad, Bäume, Euler vs Hamilton', sl: 'Stopnja, drevesa, Euler proti Hamiltonu' } }),
 
-  v('epsilon-delta',  'Epsilon-Delta Limit',  'calculus', 'MA', { tagline: { en: 'See for-all epsilon, exists delta', de: 'Sieh für-alle epsilon, existiert delta', sl: 'Poglej: za vsak epsilon obstaja delta' }, star: true }),
+  v('epsilon-delta',  'Epsilon-Delta Limit',  'calculus', 'MA', { tagline: { en: 'See for-all epsilon, exists delta', de: 'Sieh für-alle epsilon, existiert delta', sl: 'Poglej: za vsak epsilon obstaja delta' } }),
   v('derivative',     'The Derivative',       'calculus', 'MA', { tagline: { en: 'Secant slope to tangent slope', de: 'Sekantensteigung zu Tangentensteigung', sl: 'Od naklona sekante do naklona tangente' } }),
   v('riemann',        'Riemann Sums',         'calculus', 'MA', { tagline: { en: 'Rectangles converging to the area', de: 'Rechtecke, die gegen die Fläche konvergieren', sl: 'Pravokotniki, ki konvergirajo k ploščini' } }),
   v('taylor',         'Taylor Series',        'calculus', 'MA', { tagline: { en: 'Approximate a curve with a polynomial', de: 'Eine Kurve mit einem Polynom annähern', sl: 'Približaj krivuljo s polinomom' } }),
   v('newton',         'Newton Method',        'calculus', 'MA', { tagline: { en: 'Find roots by following tangents', de: 'Nullstellen finden, indem man Tangenten folgt', sl: 'Iskanje ničel po tangentah' } }),
   r('sequences',      'Sequences & Series',   'calculus', 'MA', { tagline: { en: 'Convergence and divergence', de: 'Konvergenz und Divergenz', sl: 'Konvergenca in divergenca' } }),
-  v('mean-value',     'Rolle & Mean Value Theorem', 'calculus', 'MA', { tagline: { en: 'The cornerstone existence theorems of calculus', de: 'Die zentralen Existenzsätze der Analysis', sl: 'Temeljni eksistenčni izreki analize' }, star: true }),
+  v('mean-value',     'Rolle & Mean Value Theorem', 'calculus', 'MA', { tagline: { en: 'The cornerstone existence theorems of calculus', de: 'Die zentralen Existenzsätze der Analysis', sl: 'Temeljni eksistenčni izreki analize' } }),
   r('elementary-functions','Elementary Functions', 'calculus', 'MA', { tagline: { en: 'Exp, log, trig, hyperbolic and inverses', de: 'Exp, Log, Trig, hyperbolisch und Umkehrungen', sl: 'Eksponentna, logaritemska, trigonometrične, hiperbolične in inverzne' } }),
   r('continuity',     'Limits & Continuity',  'calculus', 'MA', { tagline: { en: 'Continuity, IVT and the extreme value theorem', de: 'Stetigkeit, Zwischenwert- und Extremwertsatz', sl: 'Zveznost, izrek o vmesni vrednosti in izrek o ekstremih' } }),
   r('integration-techniques','Integration Techniques', 'calculus', 'MA', { tagline: { en: 'Substitution, by parts, partial fractions', de: 'Substitution, partiell, Partialbrüche', sl: 'Substitucija, per partes, delni ulomki' } }),
   r('functions-mappings','Functions & Mappings', 'calculus', 'MA', { tagline: { en: 'Injective, surjective, bijective, inverse', de: 'Injektiv, surjektiv, bijektiv, Umkehrung', sl: 'Injektivnost, surjektivnost, bijektivnost, inverz' } }),
   r('real-numbers',   'Real Numbers & Completeness', 'calculus', 'MA', { tagline: { en: 'Supremum, density, why limits work', de: 'Supremum, Dichte, warum Grenzwerte funktionieren', sl: 'Supremum, gostota, zakaj limite delujejo' } }),
 
-  r('big-o',          'Big-O & Complexity',   'programming', 'core', { tagline: { en: 'How runtime scales with input size', de: 'Wie die Laufzeit mit der Eingabegrösse wächst', sl: 'Kako se čas izvajanja veča z velikostjo vhoda' }, star: true }),
+  r('big-o',          'Big-O & Complexity',   'programming', 'core', { tagline: { en: 'How runtime scales with input size', de: 'Wie die Laufzeit mit der Eingabegrösse wächst', sl: 'Kako se čas izvajanja veča z velikostjo vhoda' } }),
   r('variables-types','Variables & Types',    'programming', 'P1', { tagline: { en: 'How data is named and stored', de: 'Wie Daten benannt und gespeichert werden', sl: 'Kako se podatki poimenujejo in shranjujejo' } }),
   r('control-flow',   'Control Flow',         'programming', 'P1', { tagline: { en: 'Conditionals and loops', de: 'Bedingungen und Schleifen', sl: 'Pogojni stavki in zanke' } }),
   r('functions',      'Functions & Parameters','programming', 'P1', { tagline: { en: 'By value vs by reference', de: 'Wert- vs. Referenzübergabe', sl: 'Po vrednosti proti po referenci' } }),
@@ -134,7 +134,7 @@ export const ALGORITHMS = [
   r('bit-manipulation',    'Bit Manipulation', 'programming', 'P2', { tagline: { en: 'Masks, shifts and bitwise operators', de: 'Masken, Shifts und Bitoperatoren', sl: 'Maske, premiki in bitni operatorji' } }),
 
   r('relational-model','Relational Model',    'databases', 'PB', { tagline: { en: 'Tables, rows, relational algebra', de: 'Tabellen, Zeilen, relationale Algebra', sl: 'Tabele, vrstice, relacijska algebra' } }),
-  v('sql-joins',      'SQL Joins',            'databases', 'PB', { tagline: { en: 'INNER, LEFT, RIGHT, FULL, visualized', de: 'INNER, LEFT, RIGHT, FULL, visualisiert', sl: 'INNER, LEFT, RIGHT, FULL, prikazano' }, star: true }),
+  v('sql-joins',      'SQL Joins',            'databases', 'PB', { tagline: { en: 'INNER, LEFT, RIGHT, FULL, visualized', de: 'INNER, LEFT, RIGHT, FULL, visualisiert', sl: 'INNER, LEFT, RIGHT, FULL, prikazano' } }),
   r('sql-basics',     'SQL Basics',           'databases', 'PB', { tagline: { en: 'DDL, DML, TCL: the core statements', de: 'DDL, DML, TCL: die Kernbefehle', sl: 'DDL, DML, TCL: temeljni stavki' } }),
   r('keys',           'Keys & ER Model',      'databases', 'PB', { tagline: { en: 'Primary, foreign keys, cardinality', de: 'Primär-, Fremdschlüssel, Kardinalität', sl: 'Primarni, tuji ključi, kardinalnost' } }),
   r('normalization',  'Normalization',        'databases', 'PB', { tagline: { en: '1NF to BCNF, functional dependencies', de: '1NF bis BCNF, funktionale Abhängigkeiten', sl: 'Od 1NF do BCNF, funkcijske odvisnosti' } }),
@@ -143,7 +143,7 @@ export const ALGORITHMS = [
   r('sql-advanced',   'Advanced SQL',         'databases', 'PB', { tagline: { en: 'Aggregates, GROUP BY, subqueries, views', de: 'Aggregate, GROUP BY, Unterabfragen, Sichten', sl: 'Agregati, GROUP BY, podpoizvedbe, pogledi' } }),
   r('triggers',       'Triggers & Stored Procedures', 'databases', 'PB', { tagline: { en: 'Automatic SQL on data events, and stored routines', de: 'Automatisches SQL bei Datenereignissen, gespeicherte Routinen', sl: 'Samodejni SQL ob podatkovnih dogodkih in shranjene rutine' } }),
 
-  v('number-systems', 'Number Systems',       'systems', 'ORS', { tagline: { en: 'Binary, decimal, hex, interactive', de: 'Binär, Dezimal, Hex, interaktiv', sl: 'Dvojiško, desetiško, šestnajstiško, interaktivno' }, star: true }),
+  v('number-systems', 'Number Systems',       'systems', 'ORS', { tagline: { en: 'Binary, decimal, hex, interactive', de: 'Binär, Dezimal, Hex, interaktiv', sl: 'Dvojiško, desetiško, šestnajstiško, interaktivno' } }),
   r('binary-arithmetic','Binary Arithmetic',  'systems', 'ORS', { tagline: { en: 'Twos complement, add and subtract', de: 'Zweierkomplement, addieren und subtrahieren', sl: 'Dvojiški komplement, seštevanje in odštevanje' } }),
   v('logic-gates',    'Logic Gates',          'systems', 'ORS', { tagline: { en: 'AND, OR, NOT, XOR: build the table', de: 'AND, OR, NOT, XOR: die Tabelle bauen', sl: 'AND, OR, NOT, XOR: sestavi tabelo' } }),
   r('von-neumann',    'Von Neumann Architecture','systems', 'ORS', { tagline: { en: 'CPU, memory, the fetch-execute cycle', de: 'CPU, Speicher, der Hol-Ausführ-Zyklus', sl: 'CPE, pomnilnik, cikel prevzemi-izvedi' } }),
@@ -160,7 +160,7 @@ export const ALGORITHMS = [
   r('css',            'CSS',                  'web', 'OSS', { tagline: { en: 'The cascade, box model, Flexbox and Grid', de: 'Kaskade, Boxmodell, Flexbox und Grid', sl: 'Kaskada, škatlični model, Flexbox in Grid' } }),
   r('javascript',     'JavaScript',           'web', 'OSS', { tagline: { en: 'Objects, prototypes and classes', de: 'Objekte, Prototypen und Klassen', sl: 'Objekti, prototipi in razredi' } }),
   r('async-js',       'Asynchronous JavaScript','web', 'OSS', { tagline: { en: 'Callbacks, Promises, async / await', de: 'Callbacks, Promises, async / await', sl: 'Povratni klici, Promise, async / await' } }),
-  r('web-security',   'Web Security',         'web', 'OSS', { tagline: { en: 'XSS, SQL injection, CSRF and defences', de: 'XSS, SQL-Injection, CSRF und Abwehr', sl: 'XSS, vrivanje SQL, CSRF in obramba' }, star: true }),
+  r('web-security',   'Web Security',         'web', 'OSS', { tagline: { en: 'XSS, SQL injection, CSRF and defences', de: 'XSS, SQL-Injection, CSRF und Abwehr', sl: 'XSS, vrivanje SQL, CSRF in obramba' } }),
   r('web-frameworks', 'Web Frameworks',       'web', 'OSS', { tagline: { en: 'MVC on the server, SPAs on the client', de: 'MVC am Server, SPAs am Client', sl: 'MVC na strežniku, SPA na odjemalcu' } }),
 ]
 
@@ -206,7 +206,7 @@ export const COURSE_LABELS = {
   ORS: { en: 'Computer Systems', de: 'Computersysteme' },
   OSS: { en: 'Web Foundations', de: 'Grundlagen des Web' },
   core: { en: 'Universal CS core', de: 'Universeller Informatik-Kern' },
-  extra: { en: 'Added beyond the curriculum', de: 'Über den Lehrplan hinaus ergänzt' },
+  extra: { en: 'Supplementary topics', de: 'Ergänzende Themen' },
 }
 
 // Course display order for the top navigation bar.

@@ -75,7 +75,7 @@ export default function GraphViz({ slug }) {
 
       {showArrays && (
         <div className="panel">
-          <h3 className="section">{t({ en: 'The arrays you trace on an exam', de: 'Die Arrays, die du in der Prüfung nachträgst' })}</h3>
+          <h3 className="section">{t({ en: 'The arrays you trace by hand', de: 'Die Arrays, die man von Hand mitführt' })}</h3>
           <ArrayPanel label={tk('distanceArray')} values={step.dist.map(fmt)} changed={step.changedArr} probe={step.probe} done={step.done} />
           <div style={{ height: 10 }} />
           <ArrayPanel label={tk('predecessorArray')} values={step.pred.map(lbl)} changed={step.changedArr} probe={step.probe} done={step.done} />

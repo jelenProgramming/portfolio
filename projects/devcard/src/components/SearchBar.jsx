@@ -17,7 +17,7 @@ export default function SearchBar({ onSearch, loading, t }) {
         className="search__input"
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        placeholder={t.usernamePlaceholder}
+        placeholder={t.placeholder}
         autoFocus
         spellCheck={false}
       />

@@ -1,4 +1,4 @@
-# Tracklr - API
+# JobTrack - API
 
 Laravel + Sanctum backend for a job application tracker. A user adds
 companies, tracks applications against them through a status pipeline

@@ -32,6 +32,14 @@ export default function AlgoDetail({ content }) {
       </ol>
     </div>
   )
+  const paperEl = paper.length > 0 && (
+    <div className="panel">
+      <h2 className="section">{tk('paperTrace')}</h2>
+      <ol className="prose" style={{ paddingLeft: 20, marginTop: 12, marginBottom: 0 }}>
+        {paper.map((s, i) => <li key={i} dangerouslySetInnerHTML={{ __html: mathify(t(s)) }} />)}
+      </ol>
+    </div>
+  )
   const pseudoEl = pseudocode && (
     <div className="panel"><h2 className="section">{tk('pseudocode')}</h2><pre className="code" style={{ marginTop: 12 }}>{pseudocode}</pre></div>
   )
@@ -53,6 +61,7 @@ export default function AlgoDetail({ content }) {
       <div className="cols">
         <div>
           {howEl && <Expandable calm={calm} open={isOpen('how')} onToggle={() => toggle('how')} label={tk('howItWorks')}>{howEl}</Expandable>}
+          {paperEl && <Expandable calm={calm} open={isOpen('paper')} onToggle={() => toggle('paper')} label={tk('paperTrace')}>{paperEl}</Expandable>}
           {pseudoEl && <Expandable calm={calm} open={isOpen('pseudocode')} onToggle={() => toggle('pseudocode')} label={tk('pseudocode')}>{pseudoEl}</Expandable>}
           {cppEl && <Expandable calm={calm} open={isOpen('cpp')} onToggle={() => toggle('cpp')} label={tk('inCpp')}>{cppEl}</Expandable>}
         </div>
@@ -62,7 +71,7 @@ export default function AlgoDetail({ content }) {
           )}
           {pitfalls.length > 0 && (
             <div className="panel">
-              <h3 className="section">{tk('examTraps')}</h3>
+              <h3 className="section">{tk('pitfalls')}</h3>
               <ul className="prose" style={{ paddingLeft: 18, margin: 0 }}>
                 {pitfalls.map((p, i) => <li key={i} dangerouslySetInnerHTML={{ __html: mathify(t(p)) }} />)}
               </ul>

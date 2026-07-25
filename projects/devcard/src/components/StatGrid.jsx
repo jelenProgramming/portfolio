@@ -2,10 +2,10 @@ import { FolderGit2, Star, GitFork, Users } from 'lucide-react'
 
 export default function StatGrid({ user, stars, forks, t }) {
   const stats = [
-    { label: t.statRepos, value: user.public_repos, Icon: FolderGit2 },
-    { label: t.statStars, value: stars, Icon: Star },
-    { label: t.statForks, value: forks, Icon: GitFork },
-    { label: t.statFollowers, value: user.followers, Icon: Users },
+    { label: t.repos, value: user.public_repos, Icon: FolderGit2 },
+    { label: t.stars, value: stars, Icon: Star },
+    { label: t.forks, value: forks, Icon: GitFork },
+    { label: t.followers, value: user.followers, Icon: Users },
   ]
   return (
     <div className="stats">

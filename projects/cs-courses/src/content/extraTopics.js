@@ -1,5 +1,5 @@
 // Gap-fill topics for Analysis, Discrete Math and Databases.
-// Original explanations matched to the curriculum, not copied from any slides.
+// Original explanations of standard topics, written from scratch.
 export const extraTopicsContent = {
   'elementary-functions': {
     tldr: {

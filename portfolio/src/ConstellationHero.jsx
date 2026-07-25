@@ -5,11 +5,11 @@ import styles from './App.module.css'
 const NODES = [
   { name: 'SQL Playground', featured: true },
   { name: 'CS Courses', featured: true },
-  { name: 'Link Shortener', featured: true },
-  { name: 'Job Tracker', featured: true },
-  { name: 'Invoicer', featured: false },
+  { name: 'Shortify', featured: true },
+  { name: 'JobTrack', featured: true },
+  { name: 'Invoicer', featured: true },
   { name: 'Konjugationstrainer', featured: false },
-  { name: 'Dev Card', featured: false },
+  { name: 'GitHub Dev Tracker', featured: false },
   { name: 'Weather', featured: false },
   { name: 'Portfolio', featured: false },
 ]

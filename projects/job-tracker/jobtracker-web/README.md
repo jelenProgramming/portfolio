@@ -1,6 +1,6 @@
-# Tracklr - Web
+# JobTrack - Web
 
-React + Vite front end for the Tracklr API. A funnel of your pipeline at the
+React + Vite front end for the JobTrack API. A funnel of your pipeline at the
 top, filter by status / company / search, and a detail panel for each
 application with an activity timeline, inline status changes, and notes.
 

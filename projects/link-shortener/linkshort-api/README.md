@@ -1,4 +1,4 @@
-# Linkshort API
+# Shortify API
 
 Laravel backend for a URL shortener. Create a short slug for any URL, hand
 it out, and every hit gets logged (referrer, user agent, rough location)

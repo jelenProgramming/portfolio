@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 
-// page-level wow layer: cursor spotlight, scroll progress hairline,
-// tilt + sheen on the featured card, stat count-up. vanilla, rAF only.
+// scroll progress hairline. vanilla, rAF only.
 export default function Enhance() {
   useEffect(() => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -24,23 +23,7 @@ export default function Enhance() {
       cleanups.push(() => { removeEventListener('scroll', onScroll); cancelAnimationFrame(raf) })
     }
 
-    // cursor spotlight, warm paper light following the pointer
-    const spot = document.querySelector('.fx-spotlight')
-    if (spot && fine && !reduce) {
-      let raf = 0, px = innerWidth / 2, py = innerHeight / 3
-      const onMove = e => {
-        px = e.clientX; py = e.clientY
-        cancelAnimationFrame(raf)
-        raf = requestAnimationFrame(() => {
-          spot.style.setProperty('--spot-x', `${px}px`)
-          spot.style.setProperty('--spot-y', `${py}px`)
-        })
-      }
-      addEventListener('pointermove', onMove, { passive: true })
-      cleanups.push(() => { removeEventListener('pointermove', onMove); cancelAnimationFrame(raf) })
-    }
-
-    // tilt + sheen on the featured project card
+    // tilt on the featured project card
     if (fine && !reduce) {
       let raf = 0
       const onMove = e => {
@@ -100,7 +83,6 @@ export default function Enhance() {
   return (
     <>
       <div className="fx-progress" aria-hidden="true"><span /></div>
-      <div className="fx-spotlight" aria-hidden="true" />
     </>
   )
 }

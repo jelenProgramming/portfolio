@@ -28,11 +28,12 @@ const DICT = {
 
   // common section headings
   howItWorks: { en: 'How it works', de: 'So funktioniert es', sl: 'Kako deluje' },
+  paperTrace: { en: 'Trace it by hand', de: 'Von Hand nachvollziehen', sl: 'Sledenje na roko' },
   workedExample: { en: 'Worked example', de: 'Durchgerechnetes Beispiel', sl: 'Rešen primer' },
   pseudocode: { en: 'Pseudocode', de: 'Pseudocode', sl: 'Psevdokoda' },
   inCpp: { en: 'In C++', de: 'In C++', sl: 'V jeziku C++' },
   complexity: { en: 'Complexity', de: 'Komplexität', sl: 'Zahtevnost' },
-  examTraps: { en: 'Exam traps', de: 'Prüfungsfallen', sl: 'Izpitne pasti' },
+  pitfalls: { en: 'Common mistakes', de: 'Häufige Fehler', sl: 'Pogoste napake' },
   controls: { en: 'Controls', de: 'Steuerung', sl: 'Upravljanje' },
   input: { en: 'Input', de: 'Eingabe', sl: 'Vhod' },
 

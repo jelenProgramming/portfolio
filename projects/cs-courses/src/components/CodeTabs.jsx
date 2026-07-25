@@ -3,7 +3,7 @@ import { useState } from 'react'
 // Language toggle for code snippets. A topic supplies a `code` object keyed by
 // { cpp, python, js, java, csharp }; each value is either a code string, or
 // { na: 'note' } when the concept does not exist in that language (closest
-// alternative or "not available"). C++ is the default, since the courses teach it.
+// alternative or "not available"). C++ is the default language throughout.
 const LANGS = [
   ['cpp', 'C++'],
   ['python', 'Python'],

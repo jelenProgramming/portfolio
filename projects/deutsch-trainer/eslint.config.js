@@ -9,7 +9,15 @@ export default defineConfig([
   globalIgnores(['dist']),
   {
     files: ['**/*.{js,jsx}'],
-    extends: [js.configs.recommended, reactHooks.configs['recommended-latest'], reactRefresh.configs.vite, prettier],
+    // react-hooks v7 moved the flat-config presets under `configs.flat`;
+    // the top-level `configs['recommended-latest']` is still the eslintrc shape
+    // and blows up flat config with "plugins must be an object".
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat['recommended-latest'],
+      reactRefresh.configs.vite,
+      prettier,
+    ],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
