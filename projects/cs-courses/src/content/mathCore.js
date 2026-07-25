@@ -271,7 +271,7 @@ export const mathCoreContent = {
   'sequences': {
     defs: [
       { name: { en: 'Convergence of a sequence', de: 'Konvergenz einer Folge' },
-        body: { en: 'A sequence converges to L if its terms eventually stay arbitrarily close to L.', de: 'Eine Folge konvergiert gegen L, wenn ihre Glieder schliesslich beliebig nahe an L bleiben.' },
+        body: { en: 'A sequence converges to L if its terms eventually stay arbitrarily close to L.', de: 'Eine Folge konvergiert gegen L, wenn ihre Glieder schließlich beliebig nahe an L bleiben.' },
         formal: { tex: '\\forall \\varepsilon>0\\;\\exists N:\\; n>N \\implies |a_n - L| < \\varepsilon' } },
       { name: { en: 'Geometric series', de: 'Geometrische Reihe' },
         body: { en: 'A geometric series converges exactly when the ratio has absolute value below 1, and then it has a closed-form sum.', de: 'Eine geometrische Reihe konvergiert genau dann, wenn der Betrag des Quotienten kleiner als 1 ist, mit geschlossener Summe.' },

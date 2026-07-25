@@ -51,7 +51,7 @@ export default function Page({ content }) {
           <span className="step-num">slope</span>
           <span className="desc" dangerouslySetInnerHTML={{ __html: t({
             en: `Secant slope = <b style="color:var(--compare)">${secSlope.toFixed(3)}</b>. As h→0 it approaches the tangent slope f'(x₀) = <b style="color:var(--accent-3)">${tanSlope.toFixed(3)}</b>. The derivative <strong>is</strong> that limit.`,
-            de: `Sekantensteigung = <b style="color:var(--compare)">${secSlope.toFixed(3)}</b>. Fuer h→0 naehert sie sich der Tangentensteigung f'(x₀) = <b style="color:var(--accent-3)">${tanSlope.toFixed(3)}</b>. Die Ableitung <strong>ist</strong> dieser Grenzwert.`
+            de: `Sekantensteigung = <b style="color:var(--compare)">${secSlope.toFixed(3)}</b>. Fuer h→0 nähert sie sich der Tangentensteigung f'(x₀) = <b style="color:var(--accent-3)">${tanSlope.toFixed(3)}</b>. Die Ableitung <strong>ist</strong> dieser Grenzwert.`
           }) }} />
         </div>
       </div>

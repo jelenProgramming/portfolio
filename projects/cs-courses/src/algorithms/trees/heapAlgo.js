@@ -7,7 +7,7 @@ export function buildHeap(values) {
   for (const val of values) {
     h.push(val)
     let i = h.length - 1
-    snap({ active: i }, { en: `Add ${val} at the end (index ${i}).`, de: `${val} am Ende einfuegen (Index ${i}).` })
+    snap({ active: i }, { en: `Add ${val} at the end (index ${i}).`, de: `${val} am Ende einfügen (Index ${i}).` })
     while (i > 0) {
       const p = Math.floor((i - 1) / 2)
       snap({ active: i, compare: p }, { en: `Compare with parent h[${p}]=${h[p]}.`, de: `Mit Elter h[${p}]=${h[p]} vergleichen.` })

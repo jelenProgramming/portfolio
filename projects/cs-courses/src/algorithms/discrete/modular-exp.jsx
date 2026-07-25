@@ -11,7 +11,7 @@ function modexpSteps(base, exp, mod) {
   push({ en: `Compute ${base}^${exp} mod ${mod} by squaring. Read the exponent's bits; square each step, multiply when the bit is 1.`, de: `Berechne ${base}^${exp} mod ${mod} durch Quadrieren. Exponentenbits lesen; je Schritt quadrieren, bei Bit 1 multiplizieren.` })
   let result = 1, b = base % mod, e = exp
   const bits = exp.toString(2)
-  push({ en: `${exp} in binary is ${bits}. Process bits from the least significant.`, de: `${exp} binaer ist ${bits}. Bits von der niederwertigsten verarbeiten.` })
+  push({ en: `${exp} in binary is ${bits}. Process bits from the least significant.`, de: `${exp} binär ist ${bits}. Bits von der niederwertigsten verarbeiten.` })
   let bitIdx = 0
   while (e > 0) {
     const bit = e & 1

@@ -40,7 +40,7 @@ export function kmpMatch(text, pattern) {
   let q = 0
   for (let i = 0; i < n; i++) {
     while (q > 0 && text[i] !== pattern[q]) {
-      steps.push(snap(text, pattern, i - q, q, { phase: 'search', failTable: f.slice(), compare: i, match: false }, { en: `Mismatch - jump: q = failure[${q - 1}] = ${f[q - 1]} (no text backtrack).`, de: `Fehler - springen: q = failure[${q - 1}] = ${f[q - 1]} (kein Text-Ruecksprung).` }))
+      steps.push(snap(text, pattern, i - q, q, { phase: 'search', failTable: f.slice(), compare: i, match: false }, { en: `Mismatch - jump: q = failure[${q - 1}] = ${f[q - 1]} (no text backtrack).`, de: `Fehler - springen: q = failure[${q - 1}] = ${f[q - 1]} (kein Text-Rücksprung).` }))
       q = f[q - 1]
     }
     const match = text[i] === pattern[q]
@@ -86,9 +86,9 @@ export function rabinKarp(text, pattern) {
   for (let i = 0; i <= n - m; i++) {
     const hitHash = ph === th
     steps.push(snap(text, pattern, i, -1, { patHash: ph, winHash: th, compare: i, match: hitHash }, hitHash
-      ? { en: `Window hash ${th} = pattern hash ${ph} - verify characters.`, de: `Fensterhash ${th} = Musterhash ${ph} - Zeichen pruefen.` }
+      ? { en: `Window hash ${th} = pattern hash ${ph} - verify characters.`, de: `Fensterhash ${th} = Musterhash ${ph} - Zeichen prüfen.` }
       : { en: `Window hash ${th} != ${ph} - definitely not a match, slide.`, de: `Fensterhash ${th} != ${ph} - sicher kein Treffer, schieben.` }))
-    if (hitHash && text.substr(i, m) === pattern) { steps.push(snap(text, pattern, i, m - 1, { found: i, patHash: ph, winHash: th }, { en: `Hashes matched and characters confirm - match at ${i}!`, de: `Hashes passen und Zeichen bestaetigen - Treffer bei ${i}!` })); return steps }
+    if (hitHash && text.substr(i, m) === pattern) { steps.push(snap(text, pattern, i, m - 1, { found: i, patHash: ph, winHash: th }, { en: `Hashes matched and characters confirm - match at ${i}!`, de: `Hashes passen und Zeichen bestätigen - Treffer bei ${i}!` })); return steps }
     if (i < n - m) { th = (B * (th - text.charCodeAt(i) * h) + text.charCodeAt(i + m)) % MOD; if (th < 0) th += MOD }
   }
   steps.push(snap(text, pattern, n - m, -1, {}, { en: 'No match found.', de: 'Kein Treffer.' }))

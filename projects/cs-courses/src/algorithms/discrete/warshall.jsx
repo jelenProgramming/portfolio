@@ -16,7 +16,7 @@ function warshallSteps() {
   const snap = (extra, msg) => steps.push({ R: R.map((r) => r.slice()), ...extra, message: msg })
   snap({ k: -1 }, { en: 'Start from the direct-edge matrix. Warshall asks: can i reach j, possibly through intermediate nodes?', de: 'Mit der Direktkanten-Matrix starten. Warshall fragt: kann i j erreichen, evtl. über Zwischenknoten?' })
   for (let k = 0; k < n; k++) {
-    snap({ k }, { en: `Round k = ${L[k]}: allow paths that pass through ${L[k]}.`, de: `Runde k = ${L[k]}: Pfade ueber ${L[k]} erlauben.` })
+    snap({ k }, { en: `Round k = ${L[k]}: allow paths that pass through ${L[k]}.`, de: `Runde k = ${L[k]}: Pfade über ${L[k]} erlauben.` })
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
       if (!R[i][j] && R[i][k] && R[k][j]) {
         R[i][j] = 1

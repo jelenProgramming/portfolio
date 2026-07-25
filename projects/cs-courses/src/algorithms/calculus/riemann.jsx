@@ -45,7 +45,7 @@ export default function Page({ content }) {
           <span className="step-num">area</span>
           <span className="desc" dangerouslySetInnerHTML={{ __html: t({
             en: `Sum of rectangles = <b>${area.toFixed(3)}</b>, true integral ≈ <b style="color:var(--accent)">${exact.toFixed(3)}</b>. More, thinner rectangles → the sum converges to the exact area. That limit is the definite integral.`,
-            de: `Summe der Rechtecke = <b>${area.toFixed(3)}</b>, echtes Integral ≈ <b style="color:var(--accent)">${exact.toFixed(3)}</b>. Mehr, duennere Rechtecke → die Summe konvergiert zur exakten Flaeche. Dieser Grenzwert ist das bestimmte Integral.`
+            de: `Summe der Rechtecke = <b>${area.toFixed(3)}</b>, echtes Integral ≈ <b style="color:var(--accent)">${exact.toFixed(3)}</b>. Mehr, dünnere Rechtecke → die Summe konvergiert zur exakten Fläche. Dieser Grenzwert ist das bestimmte Integral.`
           }) }} />
         </div>
       </div>

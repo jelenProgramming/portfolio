@@ -4,7 +4,7 @@ import { mathify } from './Math.jsx'
 /**
  * Renders a best/average/worst complexity table, auto-merging adjacent rows that
  * have identical time AND space into a single spanning row. If all rows collapse
- * to one, the label becomes "All cases" / "Alle Faelle". No leftover "/" cells.
+ * to one, the label becomes "All cases" / "Alle Fälle". No leftover "/" cells.
  *
  * Each input row: { case:{en,de}|string, time, space, cls, note }
  */

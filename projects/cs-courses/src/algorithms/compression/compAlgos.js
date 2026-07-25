@@ -13,7 +13,7 @@ export function rle(input) {
     i += run
   }
   const ratio = ((out.join('').length / input.length) * 100).toFixed(0)
-  snap({ done: true }, { en: `Done: "${out.join('')}" (${out.join('').length} vs ${input.length} chars, ${ratio}%). RLE only helps with long runs.`, de: `Fertig: "${out.join('')}" (${out.join('').length} statt ${input.length} Zeichen, ${ratio}%). RLE hilft nur bei langen Laeufen.` })
+  snap({ done: true }, { en: `Done: "${out.join('')}" (${out.join('').length} vs ${input.length} chars, ${ratio}%). RLE only helps with long runs.`, de: `Fertig: "${out.join('')}" (${out.join('').length} statt ${input.length} Zeichen, ${ratio}%). RLE hilft nur bei langen Läufen.` })
   return steps
 }
 
@@ -37,7 +37,7 @@ export function huffman(input) {
   const codes = {}
   function walk(n, code) { if (!n) return; if (n.ch != null) { codes[n.ch] = code || '0' } else { walk(n.left, code + '0'); walk(n.right, code + '1') } }
   walk(nodes[0], '')
-  steps.push({ forest: [serialize(nodes[0])], freq, codes, done: true, message: { en: `Tree complete. Codes: ${Object.entries(codes).map(([c, b]) => `'${c}'=${b}`).join(', ')}. Frequent symbols get the shortest codes.`, de: `Baum fertig. Codes: ${Object.entries(codes).map(([c, b]) => `'${c}'=${b}`).join(', ')}. Haeufige Symbole erhalten die kuerzesten Codes.` } })
+  steps.push({ forest: [serialize(nodes[0])], freq, codes, done: true, message: { en: `Tree complete. Codes: ${Object.entries(codes).map(([c, b]) => `'${c}'=${b}`).join(', ')}. Frequent symbols get the shortest codes.`, de: `Baum fertig. Codes: ${Object.entries(codes).map(([c, b]) => `'${c}'=${b}`).join(', ')}. Häufige Symbole erhalten die kürzesten Codes.` } })
   return steps
 }
 
@@ -58,11 +58,11 @@ export function lzw(input) {
     const wc = w + c
     if (dict[wc] !== undefined) {
       w = wc
-      snap({ pos: idx, current: w }, { en: `"${wc}" is in the dictionary - extend current string to "${w}".`, de: `"${wc}" ist im Woerterbuch - aktuelle Zeichenkette zu "${w}" erweitern.` })
+      snap({ pos: idx, current: w }, { en: `"${wc}" is in the dictionary - extend current string to "${w}".`, de: `"${wc}" ist im Wörterbuch - aktuelle Zeichenkette zu "${w}" erweitern.` })
     } else {
       out.push(dict[w])
       dict[wc] = next++
-      snap({ pos: idx, emit: dict[w], added: wc, addedCode: next - 1 }, { en: `"${wc}" not found - output code for "${w}" (${dict[w]}), add "${wc}" = ${next - 1} to the dictionary.`, de: `"${wc}" nicht gefunden - Code fuer "${w}" (${dict[w]}) ausgeben, "${wc}" = ${next - 1} hinzufuegen.` })
+      snap({ pos: idx, emit: dict[w], added: wc, addedCode: next - 1 }, { en: `"${wc}" not found - output code for "${w}" (${dict[w]}), add "${wc}" = ${next - 1} to the dictionary.`, de: `"${wc}" nicht gefunden - Code für "${w}" (${dict[w]}) ausgeben, "${wc}" = ${next - 1} hinzufügen.` })
       w = c
     }
   }

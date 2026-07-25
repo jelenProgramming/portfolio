@@ -48,13 +48,13 @@ export function buildBST(values, search) {
     let cur = root
     while (true) {
       steps.push(snapshot(root, { active: cur.key, inserting: key }, { en: `Compare ${key} with ${cur.key}.`, de: `Vergleiche ${key} mit ${cur.key}.` }))
-      if (key === cur.key) { steps.push(snapshot(root, { active: cur.key }, { en: `${key} already exists - skip (no duplicates).`, de: `${key} existiert bereits - ueberspringen (keine Duplikate).` })); return }
+      if (key === cur.key) { steps.push(snapshot(root, { active: cur.key }, { en: `${key} already exists - skip (no duplicates).`, de: `${key} existiert bereits - überspringen (keine Duplikate).` })); return }
       if (key < cur.key) {
-        if (!cur.left) { cur.left = makeNode(key); steps.push(snapshot(root, { active: key }, { en: `${key} < ${cur.key} and left is empty: insert ${key} on the left.`, de: `${key} < ${cur.key} und links ist frei: ${key} links einfuegen.` })); return }
+        if (!cur.left) { cur.left = makeNode(key); steps.push(snapshot(root, { active: key }, { en: `${key} < ${cur.key} and left is empty: insert ${key} on the left.`, de: `${key} < ${cur.key} und links ist frei: ${key} links einfügen.` })); return }
         steps.push(snapshot(root, { active: cur.key, inserting: key }, { en: `${key} < ${cur.key}: go left.`, de: `${key} < ${cur.key}: nach links.` }))
         cur = cur.left
       } else {
-        if (!cur.right) { cur.right = makeNode(key); steps.push(snapshot(root, { active: key }, { en: `${key} > ${cur.key} and right is empty: insert ${key} on the right.`, de: `${key} > ${cur.key} und rechts ist frei: ${key} rechts einfuegen.` })); return }
+        if (!cur.right) { cur.right = makeNode(key); steps.push(snapshot(root, { active: key }, { en: `${key} > ${cur.key} and right is empty: insert ${key} on the right.`, de: `${key} > ${cur.key} und rechts ist frei: ${key} rechts einfügen.` })); return }
         steps.push(snapshot(root, { active: cur.key, inserting: key }, { en: `${key} > ${cur.key}: go right.`, de: `${key} > ${cur.key}: nach rechts.` }))
         cur = cur.right
       }
@@ -69,7 +69,7 @@ export function buildBST(values, search) {
     let cur = root
     while (cur) {
       steps.push(snapshot(root, { active: cur.key, searching: search }, { en: `Searching ${search}: compare with ${cur.key}.`, de: `Suche ${search}: vergleiche mit ${cur.key}.` }))
-      if (search === cur.key) { steps.push(snapshot(root, { found: cur.key }, { en: `Found ${search}! Search took O(height) steps.`, de: `${search} gefunden! Suche dauerte O(Hoehe) Schritte.` })); return steps }
+      if (search === cur.key) { steps.push(snapshot(root, { found: cur.key }, { en: `Found ${search}! Search took O(height) steps.`, de: `${search} gefunden! Suche dauerte O(Höhe) Schritte.` })); return steps }
       cur = search < cur.key ? cur.left : cur.right
     }
     steps.push(snapshot(root, { searching: search }, { en: `${search} is not in the tree.`, de: `${search} ist nicht im Baum.` }))

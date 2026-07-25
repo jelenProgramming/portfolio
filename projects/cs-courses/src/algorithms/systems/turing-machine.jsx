@@ -18,7 +18,7 @@ function tmSteps() {
   state = 'carry'
   while (head >= 0) {
     snap({ en: `State CARRY, head reads '${cells[head]}'.`, de: `Zustand CARRY, Kopf liest '${cells[head]}'.` })
-    if (cells[head] === '1') { cells[head] = '0'; head--; snap({ en: `1 + carry = 0, carry continues left.`, de: `1 + Uebertrag = 0, Uebertrag laeuft weiter nach links.` }) }
+    if (cells[head] === '1') { cells[head] = '0'; head--; snap({ en: `1 + carry = 0, carry continues left.`, de: `1 + Uebertrag = 0, Uebertrag läuft weiter nach links.` }) }
     else { cells[head] = '1'; snap({ en: `0 (or blank) + carry = 1, done. Halt.`, de: `0 (oder leer) + Uebertrag = 1, fertig. Halt.` }); break }
   }
   steps.push({ cells: cells.slice(), head, state: 'halt', done: true, message: { en: `Result: ${cells.join('').replace(/_/g, '')}. The machine halted.`, de: `Ergebnis: ${cells.join('').replace(/_/g, '')}. Die Maschine hielt an.` } })

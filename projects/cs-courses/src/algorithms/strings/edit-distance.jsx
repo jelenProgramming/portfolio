@@ -19,7 +19,7 @@ function editSteps(a, b) {
       D[i][j] = Math.min(del, ins, sub)
       snap({ cell: [i, j], from: cost === 0 ? 'diag' : 'min' }, cost === 0
         ? { en: `'${a[i - 1]}' = '${b[j - 1]}': free match, copy the diagonal -> D=${D[i][j]}.`, de: `'${a[i - 1]}' = '${b[j - 1]}': kostenloser Treffer, Diagonale kopieren -> D=${D[i][j]}.` }
-        : { en: `'${a[i - 1]}' != '${b[j - 1]}': 1 + min(del ${D[i-1][j]}, ins ${D[i][j-1]}, sub ${D[i-1][j-1]}) = ${D[i][j]}.`, de: `'${a[i - 1]}' != '${b[j - 1]}': 1 + min(Loesch ${D[i-1][j]}, Einf ${D[i][j-1]}, Ersetz ${D[i-1][j-1]}) = ${D[i][j]}.` })
+        : { en: `'${a[i - 1]}' != '${b[j - 1]}': 1 + min(del ${D[i-1][j]}, ins ${D[i][j-1]}, sub ${D[i-1][j-1]}) = ${D[i][j]}.`, de: `'${a[i - 1]}' != '${b[j - 1]}': 1 + min(Lösch ${D[i-1][j]}, Einf ${D[i][j-1]}, Ersetz ${D[i-1][j-1]}) = ${D[i][j]}.` })
     }
   }
   snap({ cell: [n, m], done: true }, { en: `Edit distance = D[${n}][${m}] = ${D[n][m]}: the minimum single-character edits to turn one word into the other.`, de: `Editierdistanz = D[${n}][${m}] = ${D[n][m]}: die minimalen Einzelzeichen-Bearbeitungen.` })

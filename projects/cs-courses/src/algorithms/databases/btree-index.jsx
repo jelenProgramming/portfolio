@@ -45,7 +45,7 @@ export default function Page({ content }) {
         </div>
         <div className="status-bar" style={{ marginTop: 12 }}>
           <span className="step-num">{found ? '✓' : '✗'}</span>
-          <span className="desc">{t({ en: `At the root, ${target} routes to child ${childIdx + 1}; then scan that leaf. ${found ? 'Found' : 'Not present'}. Only 2 node reads instead of scanning every row - that is why an index is fast.`, de: `An der Wurzel fuehrt ${target} zu Kind ${childIdx + 1}; dann das Blatt durchsuchen. ${found ? 'Gefunden' : 'Nicht vorhanden'}. Nur 2 Knotenlesungen statt aller Zeilen - daher ist ein Index schnell.` })}</span>
+          <span className="desc">{t({ en: `At the root, ${target} routes to child ${childIdx + 1}; then scan that leaf. ${found ? 'Found' : 'Not present'}. Only 2 node reads instead of scanning every row - that is why an index is fast.`, de: `An der Wurzel führt ${target} zu Kind ${childIdx + 1}; dann das Blatt durchsuchen. ${found ? 'Gefunden' : 'Nicht vorhanden'}. Nur 2 Knotenlesungen statt aller Zeilen - daher ist ein Index schnell.` })}</span>
         </div>
       </div>
       <AlgoDetail content={content} />

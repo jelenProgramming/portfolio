@@ -9,13 +9,13 @@ function bsearchSteps(arr, target) {
   const steps = []
   let lo = 0, hi = arr.length - 1
   const snap = (extra, msg) => steps.push({ arr, lo, hi, ...extra, message: msg })
-  snap({}, { en: `Binary search for ${target}. The array must be sorted. Halve the range each step.`, de: `Binaere Suche nach ${target}. Das Array muss sortiert sein. Bereich pro Schritt halbieren.` })
+  snap({}, { en: `Binary search for ${target}. The array must be sorted. Halve the range each step.`, de: `Binäre Suche nach ${target}. Das Array muss sortiert sein. Bereich pro Schritt halbieren.` })
   while (lo <= hi) {
     const mid = Math.floor((lo + hi) / 2)
-    snap({ mid }, { en: `Check the middle, a[${mid}] = ${arr[mid]}.`, de: `Mitte pruefen, a[${mid}] = ${arr[mid]}.` })
+    snap({ mid }, { en: `Check the middle, a[${mid}] = ${arr[mid]}.`, de: `Mitte prüfen, a[${mid}] = ${arr[mid]}.` })
     if (arr[mid] === target) { snap({ mid, found: mid }, { en: `Found ${target} at index ${mid}!`, de: `${target} an Index ${mid} gefunden!` }); return steps }
-    if (arr[mid] < target) { snap({ mid }, { en: `${arr[mid]} &lt; ${target} - discard the left half, search right.`, de: `${arr[mid]} &lt; ${target} - linke Haelfte verwerfen, rechts suchen.` }); lo = mid + 1 }
-    else { snap({ mid }, { en: `${arr[mid]} &gt; ${target} - discard the right half, search left.`, de: `${arr[mid]} &gt; ${target} - rechte Haelfte verwerfen, links suchen.` }); hi = mid - 1 }
+    if (arr[mid] < target) { snap({ mid }, { en: `${arr[mid]} &lt; ${target} - discard the left half, search right.`, de: `${arr[mid]} &lt; ${target} - linke Hälfte verwerfen, rechts suchen.` }); lo = mid + 1 }
+    else { snap({ mid }, { en: `${arr[mid]} &gt; ${target} - discard the right half, search left.`, de: `${arr[mid]} &gt; ${target} - rechte Hälfte verwerfen, links suchen.` }); hi = mid - 1 }
   }
   snap({}, { en: `${target} is not in the array.`, de: `${target} ist nicht im Array.` })
   return steps

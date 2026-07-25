@@ -8,7 +8,7 @@ export function nQueens(n = 6) {
   const steps = []
   const pos = new Array(n).fill(-1)
   const snap = (extra, message) => steps.push({ n, pos: pos.slice(), ...extra, message })
-  snap({}, { en: `Place ${n} queens so none attack another. Try column by column; backtrack on conflict.`, de: `Setze ${n} Damen, sodass keine eine andere bedroht. Spalte fuer Spalte; bei Konflikt zurueck.` })
+  snap({}, { en: `Place ${n} queens so none attack another. Try column by column; backtrack on conflict.`, de: `Setze ${n} Damen, sodass keine eine andere bedroht. Spalte für Spalte; bei Konflikt zurück.` })
 
   function safe(row, col) {
     for (let r = 0; r < row; r++) {
@@ -25,10 +25,10 @@ export function nQueens(n = 6) {
         pos[row] = col
         snap({ placed: [row, col] }, { en: `Safe - place it and move to row ${row + 1}.`, de: `Sicher - setzen und zu Zeile ${row + 1}.` })
         if (solve(row + 1)) return true
-        snap({ removing: [row, col] }, { en: `Dead end below - backtrack, remove queen from row ${row}.`, de: `Sackgasse darunter - zurueck, Dame aus Zeile ${row} entfernen.` })
+        snap({ removing: [row, col] }, { en: `Dead end below - backtrack, remove queen from row ${row}.`, de: `Sackgasse darunter - zurück, Dame aus Zeile ${row} entfernen.` })
         pos[row] = -1
       } else {
-        snap({ conflict: [row, col] }, { en: `Conflict with an existing queen - skip.`, de: `Konflikt mit vorhandener Dame - ueberspringen.` })
+        snap({ conflict: [row, col] }, { en: `Conflict with an existing queen - skip.`, de: `Konflikt mit vorhandener Dame - überspringen.` })
       }
     }
     return false
@@ -50,7 +50,7 @@ export function graphColoring(k = 3) {
   const adj = Array.from({ length: n }, () => [])
   for (const [u, v] of g.edges) { adj[u].push(v); adj[v].push(u) }
   const snap = (extra, message) => steps.push({ graph: g, color: color.slice(), k, ...extra, message })
-  snap({}, { en: `Color every node using at most ${k} colors so that no two connected nodes share a color.`, de: `Faerbe jeden Knoten mit hoechstens ${k} Farben, sodass keine zwei verbundenen Knoten dieselbe Farbe haben.` })
+  snap({}, { en: `Color every node using at most ${k} colors so that no two connected nodes share a color.`, de: `Färbe jeden Knoten mit höchstens ${k} Farben, sodass keine zwei verbundenen Knoten dieselbe Farbe haben.` })
 
   function ok(node, c) { return adj[node].every((nb) => color[nb] !== c) }
   function solve(node) {
@@ -61,10 +61,10 @@ export function graphColoring(k = 3) {
         color[node] = c
         snap({ placed: node }, { en: `No neighbor uses color ${c} - assign it.`, de: `Kein Nachbar nutzt Farbe ${c} - zuweisen.` })
         if (solve(node + 1)) return true
-        snap({ removing: node }, { en: `Backtrack - uncolor node ${node}.`, de: `Zurueck - Knoten ${node} entfaerben.` })
+        snap({ removing: node }, { en: `Backtrack - uncolor node ${node}.`, de: `Zurück - Knoten ${node} entfärben.` })
         color[node] = 0
       } else {
-        snap({ conflict: node, tryColor: c }, { en: `A neighbor already uses color ${c} - skip.`, de: `Ein Nachbar nutzt Farbe ${c} - ueberspringen.` })
+        snap({ conflict: node, tryColor: c }, { en: `A neighbor already uses color ${c} - skip.`, de: `Ein Nachbar nutzt Farbe ${c} - überspringen.` })
       }
     }
     return false
@@ -101,7 +101,7 @@ export function sudoku() {
             snap({ active: [r, c], place: v }, { en: `Place ${v} at (${r + 1},${c + 1}).`, de: `${v} bei (${r + 1},${c + 1}) setzen.` })
             if (solve()) return true
             b[r][c] = 0
-            snap({ active: [r, c], backtrack: true }, { en: `Backtrack at (${r + 1},${c + 1}).`, de: `Zurueck bei (${r + 1},${c + 1}).` })
+            snap({ active: [r, c], backtrack: true }, { en: `Backtrack at (${r + 1},${c + 1}).`, de: `Zurück bei (${r + 1},${c + 1}).` })
           }
         }
         return false
