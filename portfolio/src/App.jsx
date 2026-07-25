@@ -71,8 +71,8 @@ const projects = [
     url: 'https://cs-courses.vercel.app',
     source: 'https://github.com/jelenProgramming/projects/tree/main/projects/cs-courses',
     desc: {
-      en: '118-topic interactive reference for core CS: algorithms, data structures, calculus, discrete math and more. 52 live visualizers, two study modes, KaTeX math, bilingual EN/DE.',
-      de: '118 Themen als interaktives Nachschlagewerk für die zentrale Informatik: Algorithmen, Datenstrukturen, Analysis, diskrete Mathematik und mehr. 52 Live-Visualisierungen, zwei Lernmodi, KaTeX für Formeln, zweisprachig EN/DE.',
+      en: '118-topic interactive reference for core CS: algorithms, data structures, calculus, discrete math and more. 52 live visualizers, two study modes, KaTeX math, in English, German and Slovene.',
+      de: '118 Themen als interaktives Nachschlagewerk für die zentrale Informatik: Algorithmen, Datenstrukturen, Analysis, diskrete Mathematik und mehr. 52 Live-Visualisierungen, zwei Lernmodi, KaTeX für Formeln, auf Englisch, Deutsch und Slowenisch.',
     },
   },
   {
@@ -111,8 +111,8 @@ const projects = [
     url: 'https://deutsch-trainer-orcin.vercel.app',
     source: 'https://github.com/jelenProgramming/projects/tree/main/projects/deutsch-trainer',
     desc: {
-      en: 'German verb conjugation drill. Type the present-tense form, get instant feedback. Accepts umlauts and alternate spellings.',
-      de: 'Deutsche Verben im Präsens üben: Form eintippen, sofort Feedback bekommen. Akzeptiert Umlaute und alternative Schreibweisen.',
+      en: 'German verb drill built around the two things that actually trip learners up: the haben/sein split in the Perfekt, and separable prefixes. Cards are picked by a five-box Leitner scheme kept in localStorage, so a verb you keep missing comes back sooner and one you know stops wasting your time. Wrong answers show a character-level diff rather than just the right form.',
+      de: 'Verbtrainer für genau die Stellen, an denen es hakt: die Wahl zwischen haben und sein im Perfekt und trennbare Präfixe. Die Auswahl läuft über ein Leitner-System mit fünf Fächern im localStorage, ein Verb, das man ständig falsch hat, kommt früher zurück, ein sitzendes seltener. Bei Fehlern erscheint ein zeichengenauer Vergleich statt nur der richtigen Form.',
     },
   },
   {
