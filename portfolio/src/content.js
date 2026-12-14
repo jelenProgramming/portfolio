@@ -58,16 +58,15 @@ const repo = name => `https://github.com/jelenProgramming/${name}`
 // group decides where a project is listed, order inside a group is by how proud i am of it
 export const groups = ['cpp', 'fullstack', 'browser']
 
-// hidden until david decides to publish it, flip to show and add url/source then
-const allProjects = [
+export const projects = [
   {
-    id: 'station', name: { en: 'Sensor station', sl: 'Senzorna postaja', de: 'Sensorstation' }, group: 'cpp', uses: ['C++', 'TypeScript'], hidden: true,
+    id: 'station', name: { en: 'Sensor station', sl: 'Senzorna postaja', de: 'Sensorstation' }, group: 'cpp', uses: ['C++', 'TypeScript'],
     extra: 'Server-Sent Events',
-    url: '', source: '',
+    url: '', source: repo('sensor-station'),
     desc: {
-      en: 'Devices send readings over TCP in an 11-byte binary frame checked with CRC-16. The server keeps the latest values and streams them to a browser dashboard over Server-Sent Events.',
-      sl: 'Naprave pošiljajo meritve prek TCP v 11-bajtnem binarnem okvirju, preverjenem s CRC-16. Strežnik hrani zadnje vrednosti in jih prek Server-Sent Events pošilja na nadzorno ploščo v brskalniku.',
-      de: 'Geräte senden Messwerte über TCP in einem 11-Byte-Binärrahmen mit CRC-16-Prüfung. Der Server hält die letzten Werte und streamt sie per Server-Sent Events an ein Dashboard im Browser.',
+      en: 'Devices send readings over TCP in an 11-byte binary frame checked with CRC-16. The server keeps the last 120 values per sensor and pushes them to charts in the browser over Server-Sent Events.',
+      sl: 'Naprave pošiljajo meritve prek TCP v 11-bajtnem binarnem okvirju, preverjenem s CRC-16. Strežnik hrani zadnjih 120 vrednosti na senzor in jih prek Server-Sent Events pošilja na grafe v brskalniku.',
+      de: 'Geräte senden Messwerte über TCP in einem 11-Byte-Binärrahmen mit CRC-16-Prüfung. Der Server hält die letzten 120 Werte pro Sensor und schickt sie per Server-Sent Events an Diagramme im Browser.',
     },
   },
   {
@@ -151,5 +150,3 @@ const allProjects = [
     },
   },
 ]
-
-export const projects = allProjects.filter(p => !p.hidden)
