@@ -21,6 +21,8 @@ export const text = {
     browser: 'Runs in the browser',
     server: 'Runs on the server',
     client: 'Runs in the browser',
+    motion: 'Motion',
+    showAll: 'Show all',
     live: 'Open',
     source: 'Code',
     write: 'Write to me',
@@ -34,6 +36,8 @@ export const text = {
     browser: 'Teče v brskalniku',
     server: 'Teče na strežniku',
     client: 'Teče v brskalniku',
+    motion: 'Animacija',
+    showAll: 'Pokaži vse',
     live: 'Odpri',
     source: 'Koda',
     write: 'Piši mi',
@@ -47,6 +51,8 @@ export const text = {
     browser: 'Läuft im Browser',
     server: 'Läuft auf dem Server',
     client: 'Läuft im Browser',
+    motion: 'Bewegung',
+    showAll: 'Alle zeigen',
     live: 'Öffnen',
     source: 'Code',
     write: 'Schreib mir',
@@ -55,12 +61,18 @@ export const text = {
 
 const repo = name => `https://github.com/jelenProgramming/${name}`
 
-// group decides where a project is listed, order inside a group is by how proud i am of it
-export const groups = ['cpp', 'fullstack', 'browser']
+// shared stack shown once per group header
+export const groups = [
+  { id: 'cpp', stack: ['C++', 'TypeScript'] },
+  { id: 'fullstack', stack: ['PHP', 'Laravel', 'SQL', 'JavaScript', 'React'] },
+  { id: 'browser', stack: ['JavaScript', 'React'] },
+]
 
 export const projects = [
   {
-    id: 'station', name: { en: 'Sensor station', sl: 'Senzorna postaja', de: 'Sensorstation' }, group: 'cpp', uses: ['C++', 'TypeScript'],
+    id: 'station', name: { en: 'Sensor station', sl: 'Senzorna postaja', de: 'Sensorstation' }, group: 'cpp',
+    uses: ['C++', 'TypeScript'],
+    notes: [],
     extra: 'Server-Sent Events',
     url: '', source: repo('sensor-station'),
     desc: {
@@ -70,7 +82,9 @@ export const projects = [
     },
   },
   {
-    id: 'jobtrack', name: { en: 'Job tracker', sl: 'Sledilnik prijav', de: 'Bewerbungs-Tracker' }, group: 'fullstack', uses: ['PHP', 'Laravel', 'SQL', 'JavaScript', 'React'],
+    id: 'jobtrack', name: { en: 'Job tracker', sl: 'Sledilnik prijav', de: 'Bewerbungs-Tracker' }, group: 'fullstack',
+    uses: ['PHP', 'Laravel', 'SQL', 'JavaScript', 'React'],
+    notes: [],
     extra: 'Sanctum, Pest',
     url: 'https://job-tracker-web-fawn.vercel.app', source: repo('job-tracker'),
     desc: {
@@ -80,7 +94,9 @@ export const projects = [
     },
   },
   {
-    id: 'invoicer', name: { en: 'Invoices', sl: 'Računi', de: 'Rechnungen' }, group: 'fullstack', uses: ['PHP', 'Laravel', 'SQL', 'JavaScript', 'React'],
+    id: 'invoicer', name: { en: 'Invoices', sl: 'Računi', de: 'Rechnungen' }, group: 'fullstack',
+    uses: ['PHP', 'Laravel', 'SQL', 'JavaScript', 'React'],
+    notes: [],
     extra: 'dompdf',
     url: 'https://invoicer-web-five.vercel.app', source: repo('invoicer-api'),
     desc: {
@@ -90,7 +106,9 @@ export const projects = [
     },
   },
   {
-    id: 'shortify', name: { en: 'Link shortener', sl: 'Krajšalnik povezav', de: 'Link-Kürzer' }, group: 'fullstack', uses: ['PHP', 'Laravel', 'SQL', 'JavaScript', 'React'],
+    id: 'shortify', name: { en: 'Link shortener', sl: 'Krajšalnik povezav', de: 'Link-Kürzer' }, group: 'fullstack',
+    uses: ['PHP', 'Laravel', 'SQL', 'JavaScript', 'React'],
+    notes: [],
     extra: '',
     url: 'https://linkshort-web-six.vercel.app', source: repo('link-shortener'),
     desc: {
@@ -100,7 +118,12 @@ export const projects = [
     },
   },
   {
-    id: 'sql', name: { en: 'SQL practice', sl: 'Vaje iz SQL', de: 'SQL-Übungen' }, group: 'browser', uses: ['SQL', 'TypeScript', 'React'],
+    id: 'sql', name: { en: 'SQL practice', sl: 'Vaje iz SQL', de: 'SQL-Übungen' }, group: 'browser',
+    uses: ['SQL', 'TypeScript', 'React'],
+    notes: [
+      { name: 'SQL', side: 'browser' },
+      { name: 'TypeScript', side: 'browser' },
+    ],
     extra: 'SQLite in WebAssembly, Vitest',
     url: 'https://sql-playground-weld.vercel.app', source: repo('sql-playground'),
     desc: {
@@ -110,9 +133,11 @@ export const projects = [
     },
   },
   {
-    id: 'courses', name: { en: 'CS courses', sl: 'Snov računalništva', de: 'Informatik-Kurse' }, group: 'browser', uses: ['JavaScript', 'React'],
+    id: 'courses', name: { en: 'CS courses', sl: 'Snov računalništva', de: 'Informatik-Kurse' }, group: 'browser',
+    uses: ['JavaScript', 'React'],
+    notes: [],
     extra: 'KaTeX',
-    url: 'https://cs-courses.vercel.app', source: repo('cs-courses'),
+    url: 'https://cs-courses.vercel.app', source: '',
     desc: {
       en: 'Algorithms, data structures and maths with 52 visualisers you can step through. A PDF never shows what an algorithm actually does.',
       sl: 'Algoritmi, podatkovne strukture in matematika z 52 vizualizacijami, skozi katere greš korak za korakom. PDF ti nikoli ne pokaže, kaj algoritem dejansko dela.',
@@ -120,7 +145,9 @@ export const projects = [
     },
   },
   {
-    id: 'verbs', name: { en: 'German verbs', sl: 'Nemški glagoli', de: 'Deutsche Verben' }, group: 'browser', uses: ['JavaScript', 'React'],
+    id: 'verbs', name: { en: 'German verbs', sl: 'Nemški glagoli', de: 'Deutsche Verben' }, group: 'browser',
+    uses: ['JavaScript', 'React'],
+    notes: [],
     extra: '',
     url: 'https://deutsch-trainer-orcin.vercel.app', source: repo('deutsch-trainer'),
     desc: {
@@ -130,7 +157,9 @@ export const projects = [
     },
   },
   {
-    id: 'devcard', name: { en: 'GitHub card', sl: 'GitHub kartica', de: 'GitHub-Karte' }, group: 'browser', uses: ['JavaScript', 'React'],
+    id: 'devcard', name: { en: 'GitHub card', sl: 'GitHub kartica', de: 'GitHub-Karte' }, group: 'browser',
+    uses: ['JavaScript', 'React'],
+    notes: [],
     extra: 'GitHub API',
     url: 'https://github-dev-card-generator-gamma.vercel.app', source: repo('github-dev-card-generator'),
     desc: {
@@ -140,7 +169,9 @@ export const projects = [
     },
   },
   {
-    id: 'weather', name: { en: 'Weather', sl: 'Vreme', de: 'Wetter' }, group: 'browser', uses: ['JavaScript', 'React'],
+    id: 'weather', name: { en: 'Weather', sl: 'Vreme', de: 'Wetter' }, group: 'browser',
+    uses: ['JavaScript', 'React'],
+    notes: [],
     extra: '',
     url: 'https://weather-app-jelen.vercel.app', source: repo('weather-app'),
     desc: {

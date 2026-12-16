@@ -2,11 +2,11 @@
   --ink: #2a1036;
   --paper: #fdfdfc;
   --lilac: #b9a6ff;     /* runs on the server: star light */
-  --lilac-ink: #5b3cc4; /* the same, readable on paper */
+  --lilac-ink: #5b3cc4; /* readable on paper */
   --mint: #86f2c8;      /* runs in the browser */
   --mint-ink: #0b7a5c;
-  --band: 120px;        /* strip of sky that stays on top while you read the projects */
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
   line-height: 1.5;
   color: var(--ink);
 }
@@ -22,69 +22,95 @@ a:hover { text-decoration-thickness: 2px; }
 h2, h3 { font-size: 1.25rem; }
 ul { list-style: none; }
 
-/* stars and everything that falls from them are drawn over the page, clicks go through */
-.constellation { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
-
-/* dawn: the sky is drawn on the canvas, the gradient is only there until it is */
+/* dawn hero: scrolls away cleanly, never sticks over the projects */
 header {
-  position: sticky; /* top is set from js: it scrolls away until only its bottom strip is left */
-  z-index: 2;
+  position: relative;
+  isolation: isolate;
   min-height: 100svh;
-  padding: 2.5rem 4rem clamp(13rem, 30svh, 20rem);
+  padding: 2.5rem 4rem 6rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  background: linear-gradient(20deg, #ffdcb4 10%, #f5a0aa 45%, #8a70b4 75%, #2c2660);
+  background: linear-gradient(180deg, #1e1c4d 0%, #5e4c8d 28%, #d88799 54%, #f8c9a8 78%, #fdfdfc 100%);
+  overflow: hidden;
 }
-.sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-header { isolation: isolate; }
+.sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+.constellation { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
 
-nav { display: flex; gap: 1.25rem; color: var(--paper); } /* up here the night is still dark */
+nav, h1, .intro, .legend { position: relative; z-index: 1; }
+
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; color: var(--paper); }
 nav button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 nav button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+nav .motion-toggle { margin-left: 0.5rem; padding-left: 1.25rem; border-left: 1px solid rgba(253, 253, 252, 0.4); }
 
-h1 { margin-top: auto; font-size: 5rem; line-height: 1.1; }
+h1 { margin-top: auto; padding-top: 4rem; font-size: 5rem; line-height: 1.1; }
 
 .intro { max-width: 36rem; margin-top: 1.5rem; display: grid; gap: 1rem; font-size: 1.25rem; }
 .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 1rem; }
 
-/* in the white fog at the bottom of the clouds, so it rides along in the strip, right of the row of stars */
-.legend { position: absolute; right: 4rem; bottom: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-.legend span::before { /* a small star in each colour */
+.legend {
+  position: absolute;
+  right: 4rem;
+  bottom: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  color: var(--ink);
+}
+.legend span::before {
   content: '';
   display: inline-block;
-  width: 0.75rem; height: 0.75rem;
+  width: 0.75rem;
+  height: 0.75rem;
   margin-right: 0.5rem;
   border-radius: 50%;
   vertical-align: -0.05rem;
 }
 .legend .server::before { background: radial-gradient(var(--lilac-ink) 40%, var(--lilac) 55%, transparent 72%); }
 .legend .browser::before { background: radial-gradient(var(--mint-ink) 40%, var(--mint) 55%, transparent 72%); }
+.clear-filter {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 
-/* one project per line, the group name sits beside its first project.
-   the names of what a project is built with get their own column, which is where the stars land */
-main { position: relative; z-index: 1; padding: 4rem 4rem 8rem; display: grid; gap: 6rem; }
-.group { display: grid; grid-template-columns: 14rem minmax(0, 50rem); gap: 2rem; }
-.group ul { display: grid; gap: 3.5rem; }
+main { padding: 4rem 4rem 8rem; display: grid; gap: 6rem; }
+.group { display: grid; grid-template-columns: 15rem minmax(0, 44rem); gap: 2rem; }
+.group-head { display: grid; align-content: start; gap: 0.75rem; }
+.group-stack { display: flex; flex-wrap: wrap; gap: 0.25rem 0.85rem; font-size: 0.95rem; }
+.group-stack b[data-side="server"] { color: var(--lilac-ink); }
+.group-stack b[data-side="browser"] { color: var(--mint-ink); }
+.group-stack b.active { text-decoration: underline; text-underline-offset: 0.2em; }
+.group ul { display: grid; gap: 3rem; }
 
-.project { display: grid; grid-template-columns: 8rem minmax(0, 1fr); column-gap: 2rem; align-content: start; scroll-margin-top: calc(var(--band) + 2rem); }
-.project > * { grid-column: 2; }
-.project .stack { grid-column: 1; grid-row: 1 / span 3; }
-.project .title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; margin-bottom: 0.25rem; }
-.extra { margin-top: 0.25rem; opacity: 0.7; }
+.project {
+  transition: opacity 200ms ease-out, border-color 200ms ease-out, padding-left 200ms ease-out;
+  border-left: 2px solid transparent;
+}
+.project.dim { opacity: 0.34; }
+.project.match { padding-left: 1rem; }
+.project.match[data-side="server"] { border-left-color: var(--lilac-ink); }
+.project.match[data-side="browser"] { border-left-color: var(--mint-ink); }
+.project .title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; margin-bottom: 0.35rem; }
 
-/* each name is there to read from the start, its star only adds the colour of where it runs */
-.stack { display: grid; align-content: start; gap: 0.25rem; padding-top: 0.15rem; }
-.stack b { justify-self: start; transition: color 300ms cubic-bezier(0.23, 1, 0.32, 1); }
-.stack b.lit[data-side="server"] { color: var(--lilac-ink); }
-.stack b.lit[data-side="browser"] { color: var(--mint-ink); }
-
-/* light from a hit, drawn behind the text so it never covers it */
-.burst { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.extra {
+  margin-top: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.85rem;
+  font-size: 0.95rem;
+  color: rgba(42, 16, 54, 0.75);
+}
+.extra b[data-side="server"] { color: var(--lilac-ink); }
+.extra b[data-side="browser"] { color: var(--mint-ink); }
 
 footer {
-  position: relative;
-  z-index: 2;
   background: var(--ink);
   color: var(--paper);
   padding: 5rem 4rem 6rem;
@@ -92,30 +118,20 @@ footer {
 footer p { font-size: 1.25rem; }
 footer a { font-size: 3.5rem; font-weight: 700; overflow-wrap: anywhere; }
 
-/* still page: no journey, so the sky is a banner only as tall as its text with a thin cloud bank.
-   the key to the colours becomes a line that stays on top of the projects */
-.still header { position: relative; min-height: 0; padding-bottom: 9rem; }
-.still h1 { margin-top: 6rem; }
-.still .legend {
-  position: sticky; top: 0; z-index: 1;
-  padding: 1rem 4rem;
-  background: var(--paper);
+@media (prefers-reduced-motion: reduce) {
+  .project { transition: none; }
 }
-.still .stack b { transition: none; }
 
 @media (max-width: 760px) {
-  header { padding: 1.5rem 1.5rem 9.5rem; }
+  header { padding: 1.5rem 1.5rem 5.5rem; }
   nav { margin-bottom: 13rem; } /* room for the stars above the name */
-  h1 { font-size: 3.5rem; }
+  nav .motion-toggle { margin-left: 0.25rem; padding-left: 0.85rem; }
+  h1 { padding-top: 0; font-size: 3.5rem; }
   .intro { font-size: 1rem; }
-  .legend { right: 1.5rem; bottom: 3.2rem; flex-direction: column; align-items: flex-end; font-size: 0.9rem; line-height: 1.25; } /* in the strip it sits above the stars, out of their way down */
+  .legend { right: 1.5rem; left: 1.5rem; bottom: 1rem; font-size: 0.9rem; line-height: 1.3; gap: 0.25rem 1rem; }
   main { padding: 2.5rem 1.5rem 5rem; gap: 4rem; }
   .group { grid-template-columns: 1fr; gap: 1.5rem; }
-  .project { grid-template-columns: 1fr; }
-  .project > *, .project .stack { grid-column: 1; }
-  .project .stack { grid-row: 2; display: flex; flex-wrap: wrap; gap: 0 1rem; margin: 0.25rem 0 0.5rem; }
+  .group ul { gap: 2.25rem; }
   footer { padding: 3rem 1.5rem 4rem; }
   footer a { font-size: 1.25rem; }
-  .still h1 { margin-top: 0; }
-  .still .legend { padding: 0.75rem 1.5rem; flex-direction: row; }
 }

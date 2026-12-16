@@ -16,5 +16,4 @@ dist-ssr/
 .vercel
 vendor/
 *.sqlite
-.claude/
 storage/*.key
